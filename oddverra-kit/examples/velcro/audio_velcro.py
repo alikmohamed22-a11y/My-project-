@@ -197,7 +197,7 @@ def sfx():
     P(rip(r, 0.75, 1.0, 1.2), b('sound') + 0.27, 1.0)
     P(G.rattle(0.6, r), b('dog3') + 0.4, 0.08)
     for i in range(10): P(thwip(r, 0.9), b('dog3') + (16 + i * 3) / 30, 0.28, (i % 3 - 1) * 0.3)
-    P(boing(r), b('weeds'), 0.3); P(G.hurrah(r, 260, 1.0), b('weeds') + 0.4, 0.05)
+    P(boing(r), b('weeds') + 0.5, 0.25)  # [VC-35s] loop: no hurrah, the burrs re-stick into frame 0
     return buf
 
 if __name__ == "__main__":

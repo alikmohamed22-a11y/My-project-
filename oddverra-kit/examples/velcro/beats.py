@@ -1,4 +1,5 @@
-# work/words.json -> web/vc_beats.js : frame of each anchor word (start frame, 30 fps), shot starts and NF
+# [VC-35s] work/words.json -> web/vc_beats.js : frame of each anchor word (start frame, 30 fps), shot starts and NF (35-40 s loop format)
+# Old key names are kept as aliases of the nearest new word so audio_velcro.py stays keyed to the voice.
 import json, re, math
 W = json.load(open('words.json'))
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
@@ -7,21 +8,24 @@ def at(word, k=0, end=False):
     if len(hits) <= k: raise SystemExit(f'missing anchor {word} #{k}: ' + ' '.join(norm(w["w"]) for w in W))
     return int(round((hits[k]['e'] if end else hits[k]['s']) * 30))
 A = {  # key: (word, occurrence)
-  'velcro': ('velcro', 0), 'dog': ('dog', 0), 'covered': ('covered', 0), 'burrs': ('burrs', 0),
-  'in41': ('in', 1), 'nineteen': ('nineteen', 0), 'swiss': ('swiss', 0), 'george': ('george', 0), 'home': ('home', 0), 'hunting': ('hunting', 0), 'his': ('his', 0), 'full': ('full', 0),
-  'most': ('most', 0), 'pick': ('pick', 0), 'george2': ('george', 1), 'under': ('under', 0), 'microscope': ('microscope', 0),
-  'yousee': ('you', 0), 'every': ('every', 0), 'tiny': ('tiny', 0), 'hooks': ('hooks', 0), 'and': ('and', 1), 'grab': ('grab', 0), 'loop': ('loop', 0), 'fur': ('fur', 0), 'fabric': ('fabric', 0),
-  'so': ('so', 0), 'idea': ('idea', 0), 'fake': ('fake', 0), 'hooks3': ('hooks', 2), 'loops': ('loops', 0),
-  'but': ('but', 0), 'nightmare': ('nightmare', 0), 'cotton': ('cotton', 0), 'wore': ('wore', 0), 'fast': ('fast', 0),
-  'nylon': ('nylon', 0), 'reportedly': ('reportedly', 0), 'infrared': ('infrared', 0), 'then': ('then', 0), 'cut': ('cut', 0), 'right': ('right', 0),
-  'took': ('took', 0), 'decade': ('decade', 0),
-  'named': ('named', 0), 'french': ('french', 0), 'velours': ('velours', 0), 'velvet': ('velvet', 0), 'crochet': ('crochet', 0), 'hook': ('hook', 0), 'velcro2': ('velcro', 1),
-  'patented': ('patented', 0), 'fifties': ('midfifties', 0), 'but2': ('but', 1), 'fashion': ('fashion', 0), 'nose': ('nose', 0), 'looked': ('looked', 0), 'cheap': ('cheap', 0),
-  'then2': ('then', 1), 'nasa': ('nasa', 0), 'apollo': ('apollo', 0), 'tools': ('tools', 0), 'snacks': ('snacks', 0), 'floating': ('floating', 0), 'away': ('away', 0),
-  'so3': ('so', 1), 'sound': ('sound', 0), 'thank': ('thank', 0), 'dog3': ('dog', 2), 'stay': ('stay', 0), 'weeds': ('weeds', 0),
+  'velcro': ('velcro', 0), 'exists': ('exists', 0), 'dog': ('dog', 0),
+  'in41': ('in', 0), 'nineteen': ('nineteen', 0), 'swiss': ('swiss', 0), 'george': ('george', 0), 'home': ('back', 0), 'hunting': ('hunting', 0),
+  'his': ('his', 0), 'dog2': ('dog', 1), 'covered': ('covered', 0), 'burdock': ('burdock', 0), 'burrs': ('burrs', 0), 'full': ('burrs', 0),
+  'most': ('he', 0), 'pick': ('put', 0), 'george2': ('put', 0), 'under': ('under', 0), 'microscope': ('microscope', 0),
+  'yousee': ('tiny', 0), 'every': ('tiny', 0), 'tiny': ('tiny', 0), 'hooks': ('hooks', 0), 'and': ('grabbing', 0), 'grab': ('grabbing', 0), 'loop': ('loop', 0), 'fur': ('fur', 0), 'fabric': ('fur', 0),
+  'so': ('so', 0), 'idea': ('made', 0), 'fake': ('fake', 0), 'hooks3': ('hooks', 1), 'loops': ('loops', 0),
+  'but': ('cotton', 0), 'nightmare': ('cotton', 0), 'cotton': ('cotton', 0), 'wore': ('wore', 0), 'fast': ('fast', 0),
+  'nylon': ('nylon', 0), 'reportedly': ('reportedly', 0), 'infrared': ('infrared', 0), 'then': ('light', 0), 'cut': ('light', 0), 'right': ('light', 0),
+  'took': ('it', 0), 'decade': ('decade', 0),
+  'named': ('he', 2), 'french': ('french', 0), 'velours': ('velours', 0), 'velvet': ('velours', 0), 'crochet': ('crochet', 0), 'hook': ('crochet', 0), 'velcro2': ('velcro', 1),
+  'patented': ('patented', 0), 'fifties': ('midfifties', 0), 'but2': ('fashion', 0), 'fashion': ('fashion', 0), 'nose': ('found', 0), 'looked': ('found', 0), 'cheap': ('cheap', 0),
+  'then2': ('then', 0), 'nasa': ('nasa', 0), 'apollo': ('apollo', 0), 'tools': ('tools', 0), 'snacks': ('floating', 0), 'floating': ('floating', 0), 'away': ('away', 0),
+  'so3': ('so', 1), 'rip': ('rip', 0), 'thank': ('remember', 0), 'stay': ('remember', 0), 'weeds': ('remember', 0), 'remember': ('remember', 0),
 }
 B = {k: at(*v) for k, v in A.items()}
-B['endFull'] = at('them', 0, True); B['endMicro'] = at('microscope', 0, True); B['endFabric'] = at('fabric', 0, True); B['endWeeds'] = at('weeds', 0, True)
-NF = int(math.ceil((W[-1]['e'] + 1.3) * 30))
+B['sound'] = at('rip', 0, True) - 8; B['dog3'] = B['remember'] - 16   # payoff RRRIP lands as "rip" ends; burrs re-stick as the loop closes
+B['endFull'] = at('burrs', 0, True); B['endMicro'] = at('microscope', 0, True); B['endFabric'] = at('fur', 0, True); B['endWeeds'] = at('remember', 0, True)
+NF = int(math.ceil((W[-1]['e'] + 0.75) * 30))
+import os; NF = max(NF, int(math.ceil((os.path.getsize('../audio/voice.wav') - 44) / 6 / 48000 * 30)))  # never shorter than voice.wav (stereo 24-bit 48 kHz)  # voice tail (spliced 0.45 s pad + whisper end lag)
 open('../web/vc_beats.js', 'w').write('// generated by work/beats.py from work/words.json (frame of each anchor word at 30 fps)\nexport const B = ' + json.dumps(B) + ';\nexport const NF = ' + str(NF) + ';\n')
 print('NF', NF, B)

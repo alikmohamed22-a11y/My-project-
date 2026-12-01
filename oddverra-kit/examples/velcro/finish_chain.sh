@@ -1,5 +1,5 @@
 #!/bin/bash
-# [VC] wait for clip1 DONE/FAILED (keeps waiting while /root/shorts/clip1/chain_status.txt is missing), and for the voice (audio/voice.wav +
+# [VC] [VC-35s 36 s loop rework] wait for calendar DONE/FAILED (keeps waiting while /root/shorts/calendar/chain_status.txt is missing), and for the voice (audio/voice.wav +
 # work/words.json + work/VOICE_OK; the timeline frames come from web/vc_beats.js, rebuilt here from words.json), render all frames at RS=2
 # (2160x3840, JPGQ 0.92, resume + PIL verify, up to 60 passes of timeout 1200), stems + level-locked mix if stale, -14 LUFS two-pass audio,
 # 1080x1920 deliverables straight from the frames (libx264 slower, two-pass 5.5M, maxrate 8M; no 4K masters: disk is tight),
@@ -9,9 +9,9 @@ mkdir -p out
 SP=/tmp/claude-0/-home-user-My-project-/5013cad0-c1cd-5679-af03-9cd8e9e7d838/scratchpad
 NAME=Velcro; TITLE="Velcro Exists Because of a Dog"
 st() { cat "$1" 2>/dev/null | head -c 7; }
-echo "WAITING for clip1 $(date)" > chain_status.txt  # RESUME: frames already in frames/ are kept (render.mjs RESUME=1)
+echo "WAITING for calendar $(date)" > chain_status.txt  # RESUME: frames already in frames/ are kept (render.mjs RESUME=1)
 while true; do
-  b=$(st /root/shorts/clip1/chain_status.txt)
+  b=$(st /root/shorts/calendar/chain_status.txt)
   case "$b" in DONE*|FAILED*) break;; esac
   timeout 60 tail -f /dev/null
 done
@@ -63,12 +63,14 @@ PY
 { [ -s work/captions.ass ] && [ work/captions.ass -nt work/words.json ]; } || CAP_N=3 python3 captions.py work/words.json work/captions.ass "$(cat work/caption_keys.txt)" "$(cat work/caption_subs.txt)" || { echo "FAILED captions" > chain_status.txt; exit 1; }
 # 1080x1920 deliverables straight from the frames
 mkdir -p "$SP"
+# 1440x2560 deliverables (YouTube gives >=1440p Shorts its higher-quality encode); bitrate sized to stay under ~47 MB
+VBR=$(python3 -c "print(min(9500, int(47*8000/($NF/30)) - 220))")
 for v in no_captions captions; do
-  echo "ENCODING 1080 $v $(date)" > chain_status.txt
-  vf="scale=1080:1920:flags=lanczos"; [ $v = captions ] && vf="$vf,ass=work/captions.ass:fontsdir=/root/shorts/fonts"
+  echo "ENCODING 1440 $v $(date)" > chain_status.txt
+  vf="scale=1440:2560:flags=lanczos"; [ $v = captions ] && vf="$vf,ass=work/captions.ass:fontsdir=/root/shorts/fonts"
   O="$SP/${NAME}_$v.mp4"
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -vf "$vf" -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i audio/final.wav -vf "$vf" -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -vf "$vf" -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i audio/final.wav -vf "$vf" -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
 done
 rm -f out/x264_*
 ok=1; for v in captions no_captions; do s=$(stat -c %s "$SP/${NAME}_$v.mp4" 2>/dev/null || echo 0); [ "$s" -gt 1000000 ] && [ "$s" -lt 52428800 ] || ok=0; done
@@ -96,7 +98,7 @@ PY
 ffmpeg -v error -y -i "$Q" -vf "fps=1/2,scale=180:-1,tile=8x4" -frames:v 1 out/qa_sheet.jpg
 BND=$(python3 -c "
 import json,re; B=json.loads(re.search(r'B = (\{.*?\});', open('web/vc_beats.js').read()).group(1))
-print(' '.join(str(B[k]+d) for k in ['in41','most','yousee','and','so','but','nylon','took','named','patented','then2','so3'] for d in (-1,0)))")
+print(' '.join(str(B[k]+d) for k in ['in41','george','his','most','yousee','grab','so','hooks3','cotton','nylon','took','named','patented','then2','tools','so3','remember'] for d in (-1,0)))")
 mkdir -p out/boundaries; for b in $BND; do
   ffmpeg -v error -y -ss $(python3 -c "print($b/30+0.001)") -i "$Q" -frames:v 1 -vf scale=270:480 out/boundaries/b$b.jpg; done
 echo DONE > chain_status.txt

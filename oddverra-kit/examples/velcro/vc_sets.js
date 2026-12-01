@@ -274,17 +274,18 @@ const SET_LIGHT = {
   runway: { top: '#000000', hor: '#2a1420', fog: '#2a1420', fogN: 12, fogF: 50, sky: '#ffd8b0', ground: '#3a2028', hemiI: 0.82, fillCol: '#7a6ac8', fillI: 0.36, sunCol: '#fff0d0', sunI: 2.6, az: 10, el: 60, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#fff0ec', fxTint: '#ffffff', shafts: 0 },
   capsule: { top: '#000000', hor: '#101828', fog: '#101828', fogN: 8, fogF: 30, sky: '#a8b8e8', ground: '#2a2a38', hemiI: 0.62, fillCol: '#6a80d0', fillI: 0.36, sunCol: '#e8f0ff', sunI: 1.5, az: 20, el: 50, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#f0f4ff', fxTint: '#ffffff', shafts: 0 },
 };
-const IN = { look: 'office', over: { exp: 1.12, con: 1.24, sat: 1.08, lift: [0.035, 0.022, 0.045], tS: ['#3a2a6a', 0.18], tH: ['#ffc888', 0.1], bloom: [0.42, 0.78], hal: [0.26, '#ff9a50'], vig: [0.34, 0.46, '#2a1420'] } };
+// [VC-35s] premium look: deeper shadows (lift cut to ~1/3), +0.10 contrast, +0.14 saturation, shadow/highlight saturation kept
+const IN = { look: 'office', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.10, con: 1.34, sat: 1.22, lift: [0.012, 0.008, 0.016], tS: ['#3a2a6a', 0.18], tH: ['#ffc888', 0.1], bloom: [0.42, 0.78], hal: [0.26, '#ff9a50'], vig: [0.34, 0.46, '#2a1420'] } };
 const SET_GRADE = {
-  meadowDay: { look: 'day', over: { exp: 1.03, con: 1.2, sat: 1.14, tS: ['#3a4a8a', 0.14], tH: ['#ffe8c8', 0.05], bloom: [0.4, 0.84], vig: [0.24, 0.5, '#3a3a5a'] } },
-  meadowGold: { look: 'golden', over: { exp: 1.06, con: 1.22, sat: 1.1, tS: ['#3a3a8a', 0.18], tH: ['#ffc890', 0.1], bloom: [0.42, 0.78], hal: [0.24, '#ffa860'], vig: [0.3, 0.48, '#1e1a3a'] } },
-  meadowDawn: { look: 'golden', over: { exp: 1.08, con: 1.2, sat: 1.08, tS: ['#2a3a8a', 0.2], tH: ['#ffc0a0', 0.1], bloom: [0.46, 0.74], hal: [0.28, '#ff9a70'], vig: [0.32, 0.46, '#1a1430'] } },
+  meadowDay: { look: 'day', over: { satS: 0.95, satH: 0.92, piv: 0.4, lift: [0.01, 0.008, 0.016], exp: 1.01, con: 1.30, sat: 1.28, tS: ['#3a4a8a', 0.14], tH: ['#ffe8c8', 0.05], bloom: [0.4, 0.84], vig: [0.24, 0.5, '#3a3a5a'] } },
+  meadowGold: { look: 'golden', over: { satS: 0.9, satH: 0.92, piv: 0.4, lift: [0.01, 0.008, 0.016], exp: 1.04, con: 1.3, sat: 1.04, tS: ['#3a3a8a', 0.18], tH: ['#ffc890', 0.1], bloom: [0.42, 0.78], hal: [0.24, '#ffa860'], vig: [0.3, 0.48, '#1e1a3a'] } },
+  meadowDawn: { look: 'golden', over: { satS: 0.95, satH: 0.92, piv: 0.4, lift: [0.01, 0.008, 0.016], exp: 1.06, con: 1.30, sat: 1.22, tS: ['#2a3a8a', 0.2], tH: ['#ffc0a0', 0.1], bloom: [0.46, 0.74], hal: [0.28, '#ff9a70'], vig: [0.32, 0.46, '#1a1430'] } },
   study: IN,
-  studyNight: { look: 'night', over: { exp: 1.16, con: 1.22, sat: 1.04, lift: [0.025, 0.028, 0.06], tS: ['#1a2a7a', 0.26], tH: ['#c0d0ff', 0.1], bloom: [0.5, 0.68], hal: [0.3, '#8090ff'], vig: [0.42, 0.42, '#08081a'] } },
-  micro: { look: 'night', over: { exp: 1.18, con: 1.24, sat: 1.12, lift: [0.02, 0.026, 0.07], tS: ['#1a2a8a', 0.28], tH: ['#ffd8a0', 0.12], bloom: [0.55, 0.62], hal: [0.34, '#7a90ff'], vig: [0.62, 0.34, '#04040e'] } },
-  mill: { look: 'office', over: { exp: 1.1, con: 1.22, sat: 1.08, lift: [0.035, 0.022, 0.04], tS: ['#3a2a6a', 0.18], tH: ['#ffd090', 0.08], bloom: [0.42, 0.78], hal: [0.24, '#ffa050'], vig: [0.32, 0.46, '#2a1420'] } },
-  runway: { look: 'office', over: { exp: 1.12, con: 1.26, sat: 1.12, lift: [0.04, 0.02, 0.04], tS: ['#3a1a5a', 0.22], tH: ['#ffd8a0', 0.1], bloom: [0.5, 0.7], hal: [0.32, '#ffb060'], vig: [0.4, 0.44, '#1a0810'] } },
-  capsule: { look: 'night', over: { exp: 1.14, con: 1.2, sat: 1.04, lift: [0.03, 0.03, 0.05], tS: ['#1a2a6a', 0.22], tH: ['#e0ecff', 0.08], bloom: [0.46, 0.72], hal: [0.26, '#90b0ff'], vig: [0.38, 0.44, '#06081a'] } },
+  studyNight: { look: 'night', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.14, con: 1.32, sat: 1.18, lift: [0.009, 0.010, 0.021], tS: ['#1a2a7a', 0.26], tH: ['#c0d0ff', 0.1], bloom: [0.5, 0.68], hal: [0.3, '#8090ff'], vig: [0.42, 0.42, '#08081a'] } },
+  micro: { look: 'night', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.16, con: 1.34, sat: 1.26, lift: [0.007, 0.009, 0.025], tS: ['#1a2a8a', 0.28], tH: ['#ffd8a0', 0.12], bloom: [0.55, 0.62], hal: [0.34, '#7a90ff'], vig: [0.62, 0.34, '#04040e'] } },
+  mill: { look: 'office', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.08, con: 1.32, sat: 1.22, lift: [0.012, 0.008, 0.014], tS: ['#3a2a6a', 0.18], tH: ['#ffd090', 0.08], bloom: [0.42, 0.78], hal: [0.24, '#ffa050'], vig: [0.32, 0.46, '#2a1420'] } },
+  runway: { look: 'office', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.10, con: 1.36, sat: 1.26, lift: [0.014, 0.007, 0.014], tS: ['#3a1a5a', 0.22], tH: ['#ffd8a0', 0.1], bloom: [0.5, 0.7], hal: [0.32, '#ffb060'], vig: [0.4, 0.44, '#1a0810'] } },
+  capsule: { look: 'night', over: { satS: 0.95, satH: 0.92, piv: 0.4, exp: 1.12, con: 1.30, sat: 1.18, lift: [0.010, 0.010, 0.017], tS: ['#1a2a6a', 0.22], tH: ['#e0ecff', 0.08], bloom: [0.46, 0.72], hal: [0.26, '#90b0ff'], vig: [0.38, 0.44, '#06081a'] } },
 };
 
 export function buildVC(ctx) {

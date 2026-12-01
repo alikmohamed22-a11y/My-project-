@@ -11,12 +11,14 @@ G = []
 for w in W:
     if w['w'].startswith('-') and G: G[-1]['w'] += w['w']; G[-1]['e'] = w['e']; continue
     G.append(dict(w))
-FIX = {'velcro': 'Velcro', 'Velcro.': 'Velcro!', 'nasa': 'NASA', 'Nasa': 'NASA', 'apollo': 'Apollo'}
+FIX = {'velcro': 'Velcro', 'Velcro.': 'Velcro!', 'velour': 'velours', 'remember.': 'remember...', 'trip.': 'trip,', 'His': 'his', 'nasa': 'NASA', 'Nasa': 'NASA', 'apollo': 'Apollo'}
 W = [{'w': FIX.get(w['w'], w['w']), 's': w['s'], 'e': max(w['e'], w['s'] + 0.1)} for w in G]
+vc = [i for i, w in enumerate(W) if w['w'].rstrip('.,!?').lower() == 'velcro']  # [VC-35s] the name lands as 'Velcro!'
+if len(vc) > 1: W[vc[1]]['w'] = 'Velcro!'
 LEAD = 0.12
 def after(word, k=0):
     hits = [w for w in W if w['w'].rstrip('.,!?').lower() == word]; return (hits[k]['e'] + W[W.index(hits[k]) + 1]['s']) / 2
-INS = [(after('burrs'), 0.2), (after('them'), 0.25), (after('microscope'), 0.3), (after('fabric'), 0.3), (after('other'), 0.25), (after('fast'), 0.2), (after('right'), 0.2), (after('decade'), 0.3), (after('velcro', 1), 0.3), (after('cheap'), 0.35), (after('away'), 0.3), (after('sound'), 0.45)]
+INS = [(after('dog'), 0.18), (after('burrs'), 0.18), (after('fur'), 0.15), (after('other'), 0.12), (after('light'), 0.12), (after('decade'), 0.15), (after('velcro', 1), 0.18), (after('cheap'), 0.2), (after('away'), 0.2)]  # [VC-35s] short beat pauses
 cut = []
 for t, d in INS:
     i0, i1 = int((t - 0.12) * SR), int((t + 0.12) * SR); w = int(0.01 * SR)
@@ -25,7 +27,7 @@ for t, d in INS:
 cut.sort()
 pieces, last = [np.zeros(int(LEAD * SR))], 0
 for k, d in cut: pieces += [m[last:k], np.zeros(int(d * SR))]; last = k
-pieces += [m[last:], np.zeros(int(1.3 * SR))]
+pieces += [m[last:], np.zeros(int(0.45 * SR))]  # [VC-35s] short tail: the loop cuts straight back to frame 0
 y = np.concatenate(pieces)
 def shift(t): return t + LEAD + sum(d for k, d in cut if k / SR <= t)
 for w in W: w['s'] = round(shift(w['s']), 3); w['e'] = round(shift(w['e'] - 0.001), 3)
