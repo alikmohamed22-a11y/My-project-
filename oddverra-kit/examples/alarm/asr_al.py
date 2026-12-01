@@ -9,7 +9,7 @@ NUM = {'4': 'four', '5': 'five', '1787': 'seventeeneightyseven', '1847': 'eighte
 m = WhisperModel('small.en', device='cpu', compute_type='int8')
 for t in sys.argv[1:]:
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'take{t}_t.wav', '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
-    segs, _ = m.transcribe(a, word_timestamps=True, initial_prompt='Four A.M. Seventeen eighty-seven, Concord, New Hampshire. Levi Hutchins. Antoine Redier, eighteen forty-seven.')
+    segs, _ = m.transcribe(a, word_timestamps=True, initial_prompt='Four A.M. Seventeen eighty-seven, Concord, New Hampshire. Levi Hutchins. Antoine Redier.')
     A = [{'w': w.word.strip(), 's': round(w.start, 3), 'e': round(w.end, 3)} for s in segs for w in s.words]
     an = [NUM.get(nz(x['w']), nz(x['w'])) for x in A]; sn = [nz(x) for x in SCRIPT]
     out = [None] * len(SCRIPT)

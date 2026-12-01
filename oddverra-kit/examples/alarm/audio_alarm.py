@@ -1,4 +1,4 @@
-# [AL-audio] Stems for "The first American alarm clock could only ring at 4 AM". Every cue is anchored on a word from
+# [AL-audio] (retimed for the 35-40 s format, loop ending) Stems for "The first American alarm clock could only ring at 4 AM". Every cue is anchored on a word from
 # ../web/al_words.js (same anchors as story_alarm.js), so the score follows the voice.
 # Music: a ticking pizzicato hook (the clock), a moonlit music-box nocturne for 4 AM Concord, a perky colonial fife jig for Levi
 # and the workshop, a clockwork glock/pluck groove for the cutaway, a deadpan tuba "too bad", a night music-box for "You see",
@@ -20,20 +20,24 @@ norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 def w(k, n=0):
     hits = [x for x in WF if norm(x[0]).startswith(k)]
     return hits[n][1] if n < 0 else hits[min(n, len(hits) - 1)][1]
-Bk = dict(one=w('one'), four=w('four'), it=w('it'), seventeen=w('seventeen'), concord=w('concord'), young=w('young'), levi=w('levi'), sun=w('sun'), every=w('every'), day=w('day'),
-          so=w('so'), pine=w('pine'), mirror=w('mirror'), inside=w('inside'), extra=w('extra'), four2=w('four', 1), morning=w('morning'), want=w('want', 1), toobad=w('too'),
-          want2=w('want', 2), five=w('five'), impossible=w('impossible'), yousee=w('you', 1), patented=w('patented'), mass=w('mass'), himself=w('himself', 1), took=w('took') - 4,
-          sixty=w('sixty'), french=w('french'), redier=w('redier'), patented2=w('patented', 1), set=w('set'), eighteen=w('eighteen'), fin=w('finally'), pick=w('pick'),
-          wake=w('wake', 1), so2=w('so', 1), snooze=w('snooze'), settings=w('settings'), opinion=w('opinion'), get=w('get'), up=w('up', -1))
-SH = [0, Bk['four'] - 2, Bk['it'] - 3, Bk['young'] - 3, Bk['so'] - 3, Bk['inside'] - 3, Bk['want'] - 3, Bk['yousee'] - 3, Bk['took'] - 3, Bk['patented2'] - 3, Bk['fin'] - 3, Bk['so2'] - 3, NF]
-NAMES = ['hook', 'wake', 'town', 'levi', 'build', 'gear', 'toobad', 'yousee', 'redier', 'patent', 'finally', 'payoff']
-SEC = {'hook': 'tick', 'wake': 'none', 'town': 'night', 'levi': 'jig', 'build': 'jig', 'gear': 'clock', 'toobad': 'tick', 'yousee': 'night', 'redier': 'waltz', 'patent': 'waltz', 'finally': 'waltz', 'payoff': 'jig'}
+# [AL-35s] anchors for the 104-word 35-40 s script (same as story_alarm.js B)
+Bk = dict(ring=w('ring'), one=w('one'), four=w('four'), it=w('it'), seventeen=w('seventeen'), concord=w('concord'), clockmaker=w('clockmaker'), levi=w('levi'), sun=w('sun'),
+          every=w('every'), day=w('day'), so=w('so'), own=w('own'), pine=w('pine'), inside=w('inside'), extra=w('extra'), four2=w('four', 1), morning=w('morning'),
+          want=w('want', 1), toobad=w('too'), want2=w('want', 2), five=w('five'), impossible=w('impossible'), levi2=w('levi', 1), patented=w('patented'),
+          he=w('built', 1) - 3, himself=w('himself'), about=w('about'), sixty=w('sixty'), french=w('french'), antoine=w('antoine'), redier=w('redier'),
+          patented2=w('patented', 1), set=w('set'), but=w('but'), levis=w('levi', 2), no=w('no'), snooze=w('snooze'), settings=w('settings'), because=w('because'), then=w('then'))
+SH = [0, Bk['ring'] - 3, Bk['four'] - 4, Bk['it'] - 3, Bk['clockmaker'] - 3, Bk['every'] - 3, Bk['so'] - 3, Bk['pine'] - 4, Bk['inside'] - 3, Bk['four2'] - 3, Bk['want'] - 3,
+      Bk['want2'] - 3, Bk['levi2'] - 3, Bk['he'], Bk['about'] - 3, Bk['french'] - 6, Bk['patented2'] - 3, Bk['but'] - 3, Bk['no'] - 3, Bk['because'] - 3, NF]
+NAMES = ['hook', 'hook2', 'wake', 'town', 'levi', 'levi2', 'build', 'build2', 'gear', 'gear2', 'toobad', 'five', 'nopatent', 'himself', 'years', 'redier', 'patent', 'payoff', 'payoff2', 'loop']
+SEC = {'hook': 'tick', 'hook2': 'tick', 'wake': 'none', 'town': 'night', 'levi': 'jig', 'levi2': 'jig', 'build': 'jig', 'build2': 'jig', 'gear': 'clock', 'gear2': 'clock', 'toobad': 'tick', 'five': 'tick',
+       'nopatent': 'night', 'himself': 'night', 'years': 'waltz', 'redier': 'waltz', 'patent': 'waltz', 'payoff': 'tick', 'payoff2': 'jig', 'loop': 'tick'}
+HARD = (3, 14, 17)
 def sec(t):
     fr = t * 30
     for i in range(len(NAMES)):
         if SH[i] <= fr < SH[i + 1]: return SEC[NAMES[i]], NAMES[i]
     return None, None
-STOPS = [(F(Bk['four']) - 0.05, F(Bk['four']) + 1.0), (F(Bk['toobad']) - 0.05, F(Bk['toobad']) + 0.5), (F(Bk['impossible']) - 0.05, F(Bk['impossible']) + 0.6), (F(Bk['up']) - 0.05, DUR)]
+STOPS = [(F(Bk['four']) - 0.05, F(Bk['four']) + 0.7), (F(Bk['toobad']) - 0.05, F(Bk['toobad']) + 0.4), (F(Bk['impossible']) - 0.05, F(Bk['impossible']) + 0.5)]  # loop: the tick runs to the last frame and on into frame 0
 def silent(t): return any(a <= t < b for a, b in STOPS)
 B = 60 / 112
 G_MAJ = [55, 59, 62]; C_MAJ = [48, 52, 55]; D_MAJ = [50, 54, 57]; E_MIN = [52, 55, 59]
@@ -76,14 +80,13 @@ def music():
     place(buf, pan(I.timpani(m2f(31), 0.6, r), 0), F(Bk['four'])); place(buf, I.cymbal(0.1, r, dur=1.6), F(Bk['four']))     # FOUR A.M.
     gl([74, 79, 83, 86], F(Bk['seventeen']), 0.07, 0.09)                                                    # 1787
     st([67, 71, 74, 79], F(Bk['day']), 0.08, 0.14)                                                          # every single day
-    gl([79, 83, 86, 91], F(Bk['mirror']), 0.06, 0.08)                                                       # mirror sparkle
+    gl([79, 83, 86, 91], F(Bk['pine']), 0.06, 0.08)                                                         # pine cabinet sparkle
     place(buf, pan(I.timpani(m2f(31), 0.5, r), 0), F(Bk['four2'])); place(buf, I.cymbal(0.08, r, dur=1.2), F(Bk['four2']))
     place(buf, pan(I.brass(m2f(31), 0.7, 0.2, r, kind='tuba', fall=-3), 0), F(Bk['toobad']) + 0.1)                  # too bad (wah)
     place(buf, pan(I.brass(m2f(29), 0.9, 0.2, r, kind='tuba', fall=-5), 0), F(Bk['impossible']) + 0.15)             # impossible
-    st([62, 66, 69, 74], F(Bk['patented2']), 0.08, 0.15); place(buf, I.cymbal(0.08, r, dur=1.4), F(Bk['patented2']))   # patented 1847
-    gl([74, 78, 81, 86], F(Bk['pick']), 0.09, 0.08)                                                          # pick your time
-    st([67, 71, 74, 79, 83], F(Bk['opinion']), 0.09, 0.16)                                                   # one opinion
-    place(buf, pan(I.timpani(m2f(31), 0.7, r), 0), F(Bk['up'])); place(buf, I.cymbal(0.14, r, dur=2.4), F(Bk['up']))
+    st([62, 66, 69, 74], F(Bk['patented2']), 0.08, 0.15); place(buf, I.cymbal(0.08, r, dur=1.4), F(Bk['patented2']))   # patented
+    gl([74, 78, 81, 86], F(Bk['set']), 0.09, 0.08)                                                           # you could set it
+    st([67, 71, 74, 79, 83], F(Bk['settings']), 0.09, 0.16)                                                  # no settings
     return buf
 
 # ---- the signature: a small brass alarm bell hammered fast (modal partials of a little cup bell, A6-ish)
@@ -119,30 +122,28 @@ def sfx():
     buf = np.zeros((2, N)); r = rng(1847)
     def P(x, t, g=1.0, p=0.0):
         x = np.asarray(x, float); place(buf, (pan(x, p) if x.ndim == 1 else x) * g, t)
-    for i in range(1, len(NAMES)): P(gentle_whoosh(r, dur=0.4 if i in (2, 8, 11) else 0.6), F(SH[i]) - 0.2, 0.24)
-    # THE ALARM: 4 AM in the bedroom, the cutaway trip, the sleep-in, the "five?" snap-back, Redier's alarm, the payoff
-    P(alarm(r, 1.3), F(Bk['four']), 1.0); P(alarm(r, 0.9), F(Bk['four2']), 0.85); P(alarm(r, 0.6, f0=1650), F(Bk['morning']) + 1.0, 0.6)
-    P(alarm(r, 0.8), F(Bk['toobad']), 0.9); P(alarm(r, 0.5), F(Bk['impossible']), 0.75); P(alarm(r, 0.7, rate=9, f0=2100), F(Bk['wake']) + 0.13, 0.6); P(alarm(r, 1.6), F(Bk['up']), 1.0)
-    # ticks: the hook (each second), the cutaway, the sleep-in
-    for a, b in [(0, SH[1]), (SH[5], SH[6]), (SH[6], SH[7])]:
+    for i in range(1, len(NAMES)): P(gentle_whoosh(r, dur=0.3 if i in HARD else 0.45), F(SH[i]) - 0.15, 0.24)
+    # THE ALARM: 4 AM in the bedroom, the cutaway trip, the sleep-in, the "five?" snap-back, the payoff
+    P(alarm(r, 1.0), F(Bk['four']), 1.0); P(alarm(r, 0.8), F(Bk['four2']), 0.85); P(alarm(r, 0.5, f0=1650), F(Bk['morning']) + 1.0, 0.6)
+    P(alarm(r, 0.6), F(Bk['toobad']), 0.9); P(alarm(r, 0.4), F(Bk['impossible']), 0.75); P(alarm(r, 0.6, rate=9, f0=2100), F(Bk['settings']) + 0.1, 0.6)
+    # ticks: the hook (each half second, same phase at the loop end so the rewatch is seamless), the cutaway, the sleep-in, the loop shot
+    for a, b in [(0, SH[2]), (SH[8], SH[10]), (SH[10], SH[12]), (SH[19], NF)]:
         k = 0
         while F(a) + k * 0.5 < F(b): P(tick(r, k % 2 == 0), F(a) + k * 0.5, 0.2, 0.15 if k % 2 else -0.15); k += 1
     P(ratchet(r, 8), F(Bk['extra']), 0.2); P(G.clink(r, f0=3000), F(Bk['four2']) - 0.1, 0.2)                    # gear + lever trip
     P(ratchet(r, 14, 28), F(Bk['morning']) - 0.1, 0.18)                                                        # spin round the day
-    # night town: crickets, a dog-less hush; the window lights (a soft match strike); Levi's lantern
-    P(G.crickets(F(SH[4] - SH[2]), r), F(SH[2]), 0.05); P(G.breeze(F(SH[4] - SH[2]), r, 0.4), F(SH[2]), 0.04); P(paper(r), F(Bk['concord']), 0.08)
-    # workshop: mallet taps, the door creak and click on "mirror"
-    for i in range(4): P(G.hammer_hit(r, 0.5), F(SH[4]) + 0.2 + i * 0.32, 0.12, -0.2)
-    P(G.creak(0.45, r), F(Bk['mirror']) - 0.3, 0.12); P(G.clink(r, f0=2400), F(Bk['mirror']) + 0.1, 0.12)
-    # sleep-in: snore whistle before "too bad", the rooster's squawk
+    # night town: crickets and breeze; paper rustle on the place card
+    P(G.crickets(F(SH[6] - SH[3]), r), F(SH[3]), 0.05); P(G.breeze(F(SH[6] - SH[3]), r, 0.4), F(SH[3]), 0.04); P(paper(r), F(Bk['concord']), 0.08)
+    # workshop: mallet taps, the door creak on "pine"
+    for i in range(3): P(G.hammer_hit(r, 0.5), F(SH[6]) + 0.15 + i * 0.3, 0.12, -0.2)
+    P(G.creak(0.45, r), F(Bk['pine']) - 0.2, 0.12); P(G.clink(r, f0=2400), F(Bk['pine']) + 0.2, 0.12)
     P(G.whoa(r), F(Bk['toobad']) + 0.2, 0.06, -0.2)
-    # "you see": night shop, candle hush; stamps
-    for f0 in (Bk['patented'], Bk['mass']): P(thud(r), F(f0), 0.3)
-    # Paris 1847: street murmur, carriage clops, the patent quill + stamp, the setting knob ratchet
-    P(G.babble(F(SH[10] - SH[8]), r, 200, 1.0), F(SH[8]), 0.025); P(scratch(r), F(Bk['patented2']) - 0.6, 0.12); P(thud(r), F(Bk['patented2']), 0.35)
-    P(ratchet(r, 6, 14), F(Bk['set']) - 0.2, 0.18); P(ratchet(r, 10, 18), F(Bk['pick']) - 0.15, 0.2); P(ting(r, 2637), F(Bk['pick']) + 0.6, 0.06)
-    # dawn: birds, the rooster crows (late!), then the last alarm
-    P(G.bird_chirps(F(NF - SH[11]), r, 0.5), F(SH[11]), 0.05); P(crow(r, 1.3), F(Bk['opinion']) - 0.1, 0.3, -0.3)
+    P(thud(r), F(Bk['patented']), 0.3)                                                                          # NO PATENT stamp
+    # Paris: street murmur, the patent quill + stamp, the setting knob ratchet
+    P(G.babble(F(SH[17] - SH[14]), r, 200, 1.0), F(SH[14]), 0.025); P(scratch(r), F(Bk['patented2']) - 0.5, 0.12); P(thud(r), F(Bk['patented2']), 0.35)
+    P(ratchet(r, 6, 14), F(Bk['set']) - 0.2, 0.18); P(ting(r, 2637), F(Bk['set']) + 0.4, 0.06)
+    # dawn: birds, stamps, the rooster's late squawk
+    P(G.bird_chirps(F(SH[19] - SH[17]), r, 0.5), F(SH[17]), 0.05); P(thud(r), F(Bk['snooze']), 0.3); P(thud(r), F(Bk['settings']), 0.3); P(crow(r, 0.9), F(Bk['settings']) + 0.3, 0.22, -0.3)
     return buf
 
 if __name__ == "__main__":

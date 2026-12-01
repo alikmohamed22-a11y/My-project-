@@ -318,15 +318,16 @@ const SET_LIGHT = {
   works: { top: '#000000', hor: '#14203a', fog: '#14203a', fogN: 14, fogF: 70, sky: '#8ab0ff', ground: '#2a2a3a', hemiI: 0.9, fillCol: '#6a80d8', fillI: 0.42, sunCol: '#fff0d8', sunI: 2.6, az: 30, el: 40, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#f0f0ff', fxTint: '#ffffff', shafts: 0 },
   paris: { top: '#000000', hor: '#2a1a24', fog: '#2a1a24', fogN: 10, fogF: 50, sky: '#ffc8a8', ground: '#4a3030', hemiI: 0.86, fillCol: '#7a78c8', fillI: 0.34, sunCol: '#ffb880', sunI: 2.2, az: -50, el: 22, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#fff0e2', fxTint: '#ffffff', shafts: 0 },
 };
+// [AL-35s] premium pass: deeper shadows (lift x0.3), +0.1 contrast, +0.12 saturation, tighter bloom so dials and signs stay readable
 const SET_GRADE = {
-  townNight: { look: 'night', over: { exp: 1.18, con: 1.22, sat: 1.08, lift: [0.02, 0.026, 0.06], tS: ['#1a2a7a', 0.26], tH: ['#ffc070', 0.14], bloom: [0.52, 0.66], hal: [0.32, '#ffa050'], vig: [0.42, 0.42, '#04061a'] } },
-  townDawn: { look: 'golden', over: { exp: 1.08, con: 1.22, sat: 1.1, tS: ['#3a3a8a', 0.2], tH: ['#ffc080', 0.12], bloom: [0.46, 0.74], hal: [0.3, '#ff9a50'], vig: [0.34, 0.46, '#1e1a3a'] } },
-  bedNight: { look: 'night', over: { exp: 1.18, con: 1.22, sat: 1.06, lift: [0.025, 0.028, 0.06], tS: ['#1a2a7a', 0.26], tH: ['#ffc070', 0.14], bloom: [0.52, 0.64], hal: [0.34, '#ffa050'], vig: [0.42, 0.42, '#08081a'] } },
-  bedDawn: { look: 'golden', over: { exp: 1.1, con: 1.22, sat: 1.08, lift: [0.035, 0.022, 0.04], tS: ['#3a2a6a', 0.2], tH: ['#ffb070', 0.12], bloom: [0.44, 0.74], hal: [0.3, '#ff9050'], vig: [0.36, 0.46, '#2a1420'] } },
-  shop: { look: 'office', over: { exp: 1.12, con: 1.24, sat: 1.08, lift: [0.035, 0.022, 0.045], tS: ['#3a2a6a', 0.18], tH: ['#ffc888', 0.1], bloom: [0.42, 0.78], hal: [0.26, '#ff9a50'], vig: [0.34, 0.46, '#2a1420'] } },
-  shopNight: { look: 'night', over: { exp: 1.16, con: 1.22, sat: 1.04, lift: [0.025, 0.028, 0.06], tS: ['#1a2a7a', 0.26], tH: ['#c0d0ff', 0.1], bloom: [0.5, 0.68], hal: [0.3, '#8090ff'], vig: [0.42, 0.42, '#08081a'] } },
-  works: { look: 'office', over: { exp: 1.1, con: 1.22, sat: 1.12, lift: [0.02, 0.03, 0.06], tS: ['#1a2a6a', 0.2], tH: ['#ffd090', 0.1], bloom: [0.44, 0.74], hal: [0.26, '#ffb060'], vig: [0.36, 0.46, '#08102a'] } },
-  paris: { look: 'golden', over: { exp: 1.12, con: 1.24, sat: 1.08, lift: [0.035, 0.022, 0.045], tS: ['#3a2a6a', 0.2], tH: ['#ffb878', 0.12], bloom: [0.46, 0.72], hal: [0.3, '#ff9a50'], vig: [0.38, 0.44, '#2a1420'] } },
+  townNight: { look: 'night', over: { exp: 1.3, con: 1.32, sat: 1.20, lift: [0.006, 0.008, 0.018], tS: ['#1a2a7a', 0.26], tH: ['#ffc070', 0.14], bloom: [0.40, 0.72], hal: [0.32, '#ffa050'], vig: [0.42, 0.42, '#04061a'] } },
+  townDawn: { look: 'golden', over: { exp: 1.08, con: 1.32, sat: 1.22, tS: ['#3a3a8a', 0.2], tH: ['#ffc080', 0.12], bloom: [0.34, 0.80], hal: [0.3, '#ff9a50'], vig: [0.34, 0.46, '#1e1a3a'] } },
+  bedNight: { look: 'night', over: { exp: 1.18, con: 1.32, sat: 1.18, lift: [0.007, 0.008, 0.018], tS: ['#1a2a7a', 0.26], tH: ['#ffc070', 0.14], bloom: [0.40, 0.70], hal: [0.34, '#ffa050'], vig: [0.42, 0.42, '#08081a'] } },
+  bedDawn: { look: 'golden', over: { exp: 0.98, con: 1.32, sat: 1.20, lift: [0.011, 0.007, 0.012], tS: ['#3a2a6a', 0.2], tH: ['#ffb070', 0.12], bloom: [0.32, 0.80], hal: [0.3, '#ff9050'], vig: [0.36, 0.46, '#2a1420'] } },
+  shop: { look: 'office', over: { exp: 1.12, con: 1.34, sat: 1.20, lift: [0.011, 0.007, 0.013], tS: ['#3a2a6a', 0.18], tH: ['#ffc888', 0.1], bloom: [0.30, 0.84], hal: [0.26, '#ff9a50'], vig: [0.34, 0.46, '#2a1420'] } },
+  shopNight: { look: 'night', over: { exp: 1.16, con: 1.32, sat: 1.16, lift: [0.007, 0.008, 0.018], tS: ['#1a2a7a', 0.26], tH: ['#c0d0ff', 0.1], bloom: [0.38, 0.74], hal: [0.3, '#8090ff'], vig: [0.42, 0.42, '#08081a'] } },
+  works: { look: 'office', over: { exp: 1.1, con: 1.32, sat: 1.24, lift: [0.006, 0.009, 0.018], tS: ['#1a2a6a', 0.2], tH: ['#ffd090', 0.1], bloom: [0.32, 0.80], hal: [0.26, '#ffb060'], vig: [0.36, 0.46, '#08102a'] } },
+  paris: { look: 'golden', over: { exp: 1.12, con: 1.34, sat: 1.20, lift: [0.011, 0.007, 0.013], tS: ['#3a2a6a', 0.2], tH: ['#ffb878', 0.12], bloom: [0.34, 0.78], hal: [0.3, '#ff9a50'], vig: [0.38, 0.44, '#2a1420'] } },
 };
 
 export function buildAL(ctx) {
