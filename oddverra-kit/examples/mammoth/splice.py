@@ -8,8 +8,8 @@ norm = lambda s: ''.join(c for c in s.lower() if c.isalnum() or c in "'-")
 LEAD = 0.1
 def after(word, k=0):
     hits = [i for i, w in enumerate(W) if norm(w['w']) == word]; i = hits[k]; return (W[i]['e'] + W[i + 1]['s']) / 2
-INS = [(after('built'), 0.25), (after('obviously'), 0.15), (after('island', 1), 0.3), (after('stranded'), 0.3), (after('eight'), 0.3), (after('out'), 0.25), (after('years', 1), 0.3),
-       (after('size'), 0.3), (after('fast'), 0.35), (after('late'), 0.3), (after('mutations'), 0.35), (after('once'), 0.35)]
+INS = [(after('built'), 0.15), (after('arctic'), 0.12), (after('mammoths', 1), 0.15), (after('eight'), 0.15), (after('years', 1), 0.15), (after('fast'), 0.2),
+       (after('late'), 0.15), (after('everyone'), 0.2)]
 cut = []
 for tm, d in INS:
     i0, i1 = int((tm - 0.12) * SR), int((tm + 0.12) * SR); w = int(0.01 * SR)
@@ -18,7 +18,7 @@ for tm, d in INS:
 cut.sort()
 pieces, last = [np.zeros(int(LEAD * SR))], 0
 for k, d in cut: pieces += [m[last:k], np.zeros(int(d * SR))]; last = k
-pieces += [m[last:], np.zeros(int(1.4 * SR))]
+pieces += [m[last:], np.zeros(int(0.5 * SR))]
 y = np.concatenate(pieces)
 def shift(tm): return tm + LEAD + sum(d for k, d in cut if k / SR <= tm)
 for w in W: w['s'] = round(shift(w['s']), 3); w['e'] = round(shift(w['e'] - 0.001), 3)

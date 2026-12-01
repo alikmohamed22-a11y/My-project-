@@ -1,5 +1,5 @@
 #!/bin/bash
-# [MM] wait for Velcro DONE/FAILED (keeps waiting while /root/shorts/velcro/chain_status.txt is missing) AND for audio/VOICE_READY
+# [MM 38s rework, Dec 2026: 35-40 s loop format; NF = last word end + 15 (~38.5 s)] wait for Velcro DONE/FAILED (keeps waiting while /root/shorts/velcro/chain_status.txt is missing) AND for audio/VOICE_READY
 # (written by voice_in.sh once the ElevenLabs take is processed); NF and the shot boundaries are read from the word-keyed story. Render at
 # RS=2 (2160x3840, JPGQ 0.92 to save disk, resume + PIL verify, up to 60 passes of timeout 1200), -14 LUFS two-pass audio,
 # 1080x1920 deliverables encoded straight from the frames (libx264 slower, two-pass 5.5M, maxrate 8M; no 4K masters: disk is tight),
@@ -16,8 +16,8 @@ while true; do
   timeout 60 tail -f /dev/null
 done
 while [ ! -f audio/VOICE_READY ]; do echo "WAITING for voice (audio/VOICE_READY) $(date)" > chain_status.txt; timeout 60 tail -f /dev/null; done
-NF=$(cd web && node --input-type=module -e "import('./mm_words.js').then(m => console.log(m.WORDS[m.WORDS.length - 1][2] + 40))"); LAST=$((NF - 1))
-BOUNDS=$(cd web && node --input-type=module -e "import('./mm_words.js').then(({ WORDS: W }) => { const g = (w, k = 0) => { let n = 0; for (let i = 0; i < W.length; i++) if (W[i][0] === w && n++ === k) return Math.round((W[i - 1][2] + W[i][1]) / 2); }; console.log([g('not'), g('on'), g('about'), g('scientists'), g('meanwhile'), g('but'), g('and', 2), g('then'), g('so'), g('inbreeding'), g('you'), g('so', 1)].flatMap((b) => [b - 1, b]).join(' ')); })")
+NF=$(cd web && node --input-type=module -e "import('./mm_words.js').then(m => console.log(m.WORDS[m.WORDS.length - 1][2] + 15))"); LAST=$((NF - 1))
+BOUNDS=$(cd web && node --input-type=module -e "import('./mm_words.js').then(({ WORDS: W }) => { const g = (w, k = 0) => { let n = 0; for (let i = 0; i < W.length; i++) if (W[i][0] === w && n++ === k) return Math.round((W[i - 1][2] + W[i][1]) / 2); }; console.log([g('when'), g('not'), g('on'), g('about'), g('rising'), g('stranding'), g('scientists'), g('no'), g('while'), g('this'), g('about', 1), g('then'), g('they'), g('hunters'), g('people'), g('a', 1), g('one'), g('rain'), g('could'), g('so'), g('ancient')].flatMap((b) => [b - 1, b]).join(' ')); })")
 echo "NF $NF bounds $BOUNDS" 
 echo "RENDERING 0/$NF $(date)" > chain_status.txt
 for pass in $(seq 1 60); do
@@ -60,12 +60,14 @@ PY
 ) || { echo "FAILED audio" > chain_status.txt; exit 1; }
 # 1080x1920 deliverables straight from the frames
 mkdir -p "$SP"
+# 1440x2560 deliverables (YouTube gives >=1440p Shorts its higher-quality encode); bitrate sized to stay under ~47 MB
+VBR=$(python3 -c "print(min(9500, int(47*8000/($NF/30)) - 220))")
 for v in no_captions captions; do
-  echo "ENCODING 1080 $v $(date)" > chain_status.txt
-  vf="scale=1080:1920:flags=lanczos"; [ $v = captions ] && vf="$vf,ass=work/captions.ass:fontsdir=/root/shorts/fonts"
+  echo "ENCODING 1440 $v $(date)" > chain_status.txt
+  vf="scale=1440:2560:flags=lanczos"; [ $v = captions ] && vf="$vf,ass=work/captions.ass:fontsdir=/root/shorts/fonts"
   O="$SP/${NAME}_$v.mp4"
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -vf "$vf" -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i audio/final.wav -vf "$vf" -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -vf "$vf" -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -i audio/final.wav -vf "$vf" -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
 done
 rm -f out/x264_*
 ok=1; for v in captions no_captions; do s=$(stat -c %s "$SP/${NAME}_$v.mp4" 2>/dev/null || echo 0); [ "$s" -gt 1000000 ] && [ "$s" -lt 52428800 ] || ok=0; done

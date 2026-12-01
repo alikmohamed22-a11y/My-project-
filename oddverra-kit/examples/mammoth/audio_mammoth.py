@@ -1,4 +1,4 @@
-# [MM-audio] Stems for "Woolly mammoths were alive when the Great Pyramid was built". Cue times come from ../work/words.json (the
+# [MM-audio] (38 s loop cut, Dec 2026) Stems for "Woolly mammoths were alive when the Great Pyramid was built". Cue times come from ../work/words.json (the
 # same word clock as web/story_mammoth.js), so a new voice take only needs a rerun.
 # Music: a bouncy desert pizzicato on the Phrygian-dominant scale with a frame drum for Giza (stops dead on "Not in Egypt"), an
 # adventure map theme (pizz + glock + rising tremolo into "stranded", low tuba), a hopeful tundra folk tune for the island that swells
@@ -36,15 +36,18 @@ def gap(w, k=0):
             if n == k: return round((WR[i - 1][2] + r[1]) / 2 * 30) / 30 if i else 0.0
             n += 1
     raise KeyError(w)
-NF = int(round(WR[-1][2] * 30)) + 40; DUR = NF / 30.0; m2f = I.m2f
+NF = int(round(WR[-1][2] * 30)) + 15; DUR = NF / 30.0; m2f = I.m2f
 import os
 if os.path.exists('voice.wav'):
     from dsp import read_wav
     DUR = max(DUR, read_wav('voice.wav')[0].shape[1] / SR)
 N = ns(DUR)
-CUT = dict(not_=gap('not'), on=gap('on'), about=gap('about'), sci=gap('scientists'), mean=gap('meanwhile'), but=gap('but'), andno=gap('and', 2), then=gap('then'), so1=gap('so'), inb=gap('inbreeding'), you=gap('you'), so2=gap('so', 1))
-SEC = [(0, CUT['not_'], 'desert'), (CUT['not_'], CUT['on'], None), (CUT['on'], CUT['sci'], 'map'), (CUT['sci'], CUT['mean'], 'tundra'), (CUT['mean'], CUT['but'], 'map'), (CUT['but'], CUT['then'], 'tundra'),
-       (CUT['then'], CUT['so1'], 'thin'), (CUT['so1'], CUT['inb'], 'sneak'), (CUT['inb'], CUT['you'], 'lab'), (CUT['you'], CUT['so2'], 'night'), (CUT['so2'], DUR, 'desert2')]
+CUT = dict(when=gap('when'), not_=gap('not'), on=gap('on'), about=gap('about'), rising=gap('rising'), strand=gap('stranding'), sci=gap('scientists'), no=gap('no'), whl=gap('while'),
+           this=gap('this'), about2=gap('about', 1), then=gap('then'), they=gap('they'), hunt=gap('hunters'), people=gap('people'), a2=gap('a', 1), one=gap('one'), rain=gap('rain'),
+           could=gap('could'), so=gap('so'), anc=gap('ancient'))
+# 35-40 s loop cut: same palette, shorter sections; the desert tune comes back for the loop tail so the rewatch is seamless
+SEC = [(0, CUT['not_'], 'desert'), (CUT['not_'], CUT['on'], None), (CUT['on'], CUT['strand'], 'map'), (CUT['strand'], CUT['whl'], 'tundra'), (CUT['whl'], CUT['this'], 'map'),
+       (CUT['this'], CUT['then'], 'tundra'), (CUT['then'], CUT['hunt'], 'thin'), (CUT['hunt'], CUT['a2'], 'sneak'), (CUT['a2'], CUT['so'], 'night'), (CUT['so'], DUR, 'desert')]
 B = 60 / 112
 def sec(t):
     for a, b, n in SEC:
@@ -65,7 +68,7 @@ def music():
         s = sec(t); bar = (k // 4) % 8; beat = k % 4
         if s:
             if s in ('desert', 'desert2'):
-                g = 1.0 if s == 'desert' else 0.85
+                g = 1.0
                 place(buf, pan(I.pluck(m2f(DES[k % 16]), 0.12 * g, r, dur=0.25, bright=0.6, pos=0.15), 0.2), t)
                 if beat in (0, 2): place(buf, pan(I.pluck(m2f(40 if bar % 2 == 0 else 41), 0.2 * g, r, dur=0.4, bright=0.35, pos=0.25), -0.1), t)
                 if beat in (0, 3): place(buf, pan(I.timpani(m2f(40), 0.12 * g, r, dur=0.4), 0), t + (B / 2 if beat == 3 else 0))
@@ -84,7 +87,7 @@ def music():
                 if beat == 0: place(buf, pan(I.pluck(m2f(ch[0] - 12), 0.17, r, dur=0.6, bright=0.4, pos=0.2), 0), t)
                 if beat in (1, 2, 3): place(buf, pan(I.pluck(m2f(ch[beat % 3]), 0.07, r, dur=0.3, bright=0.5, pos=0.15), -0.2), t)
                 if beat == 0 and bar % 2 == 0: place(buf, I.pad([m2f(n + 12) for n in ch], B * 8, 0.05, r, att=0.6, rel=0.9, warm=1200), t)
-                if t > ws('held') and t < CUT['andno'] and beat in (0, 2): place(buf, pan(I.brass(m2f(ch[0]), B * 0.9, 0.08, r, kind='horn'), 0), t)
+                if t > ws('held') and t < CUT['then'] and beat in (0, 2): place(buf, pan(I.brass(m2f(ch[0]), B * 0.9, 0.08, r, kind='horn'), 0), t)
             elif s == 'thin':
                 if beat == 0 and t < ws('fast'): place(buf, I.pad([m2f(n) for n in ([52, 55, 59] if bar % 2 == 0 else [48, 52, 55])], B * 4, 0.05 * max(0, 1 - (t - CUT['then']) / 5), r, att=0.8, rel=1.0, warm=800), t)
                 if beat == 2 and t < ws('fast'): place(buf, pan(I.musicbox(m2f(TUN[k % 16]), 0.05, r, dur=1.4), 0.1), t)
@@ -107,21 +110,18 @@ def music():
     st([52, 56, 59, 64], ws('great'), 0.08, 0.14)                                                                                          # the Great Pyramid
     place(buf, pan(I.brass(m2f(40), 0.9, 0.2, r, kind='tuba', fall=-5), 0), ws('not') + 0.05)                                              # Not in Egypt (wah)
     for i, nn in enumerate([76, 79, 83, 88]): place(buf, pan(I.glock(m2f(nn), 0.1, r, dur=0.8), 0), ws('wrangel') + i * 0.07)            # Wrangel Island
-    place(buf, trem([m2f(40), m2f(47), m2f(52)], max(0.5, ws('stranded') - ws('rising')), 0.07, r, rate=13), ws('rising'))              # rising seas
-    place(buf, pan(I.brass(m2f(28), 0.9, 0.22, r, kind='tuba', fall=-3), 0), ws('stranded')); place(buf, pan(I.timpani(m2f(33), 0.6, r), 0), ws('stranded'))
+    place(buf, trem([m2f(40), m2f(47), m2f(52)], max(0.5, ws('stranding') - ws('rising')), 0.07, r, rate=13), ws('rising'))             # rising seas
+    place(buf, pan(I.brass(m2f(28), 0.9, 0.22, r, kind='tuba', fall=-3), 0), ws('stranding')); place(buf, pan(I.timpani(m2f(33), 0.6, r), 0), ws('stranding'))
     for i, nn in enumerate([79, 83, 86]): place(buf, pan(I.glock(m2f(nn), 0.1, r, dur=0.9), 0), ws('eight') + i * 0.07)                  # eight
-    place(buf, pan(I.brass(m2f(31), 0.9, 0.18, r, kind='tuba', fall=-4), 0), ws('dying'))                                               # dying out
+    place(buf, pan(I.brass(m2f(31), 0.9, 0.18, r, kind='tuba', fall=-4), 0), ws('died'))                                                 # died out
     st([55, 59, 62, 67], ws('held'), 0.09, 0.16)                                                                                          # held on
     st([55, 59, 62, 67, 71], ws('six'), 0.08, 0.16); place(buf, I.cymbal(0.1, r, dur=2.0), ws('six'))                                    # 6,000 years
-    place(buf, pan(I.brass(m2f(26), 0.7, 0.2, r, kind='tuba'), 0), ws('tiny'))                                                           # tiny?
-    place(buf, pan(I.timpani(m2f(40), 0.7, r), 0), ws('myth')); place(buf, I.cymbal(0.14, r, dur=2.0), ws('myth'))                       # MYTH
     place(buf, pan(I.timpani(m2f(28), 0.9, r), 0), ws('fast'))                                                                            # gone. fast.
     place(buf, pan(I.brass(m2f(36), 0.5, 0.16, r, kind='tuba', fall=-2), 0), ws('nope'))                                                 # nope
-    for i, nn in enumerate([72, 76, 79, 84]): place(buf, pan(I.glock(m2f(nn), 0.08, r, dur=0.8), 0), ws('twenty') + i * 0.07)            # 2024 study
     place(buf, pan(I.timpani(m2f(33), 0.7, r), 0), ws('backup'))                                                                          # no backup
-    place(buf, pan(I.timpani(m2f(28), 0.9, r), 0), ws('everyone')); place(buf, I.cymbal(0.12, r, dur=2.4), ws('everyone'))               # all at once
-    st([52, 56, 59, 64, 68], ws('already'), 0.09, 0.16); place(buf, I.cymbal(0.1, r, dur=2.4), ws('old'))                                 # 500 years old
-    for i, nn in enumerate([76, 80, 83, 88, 92]): place(buf, pan(I.glock(m2f(nn), 0.07, r, dur=1.4), (i - 2) * 0.2), ws('old') + 0.3 + i * 0.12)  # constellation sparkle
+    place(buf, pan(I.timpani(m2f(30), 0.6, r), 0), ws('disaster'))                                                                        # one disaster
+    place(buf, pan(I.timpani(m2f(28), 0.9, r), 0), ws('everyone')); place(buf, I.cymbal(0.12, r, dur=2.0), ws('everyone'))               # everyone
+    st([52, 56, 59, 64], ws('remember'), 0.08, 0.14)                                                                                      # remember: -> loops into the hook
     return buf
 
 # ---- the motif: TUSKY's trumpet. A brassy gliding call (saw harmonics through trunk formants) with a growl and breath.
@@ -158,39 +158,37 @@ def sfx():
     buf = np.zeros((2, N)); r = rng(4000)
     def P(x, t, g=1.0, p=0.0):
         x = np.asarray(x, float); place(buf, (pan(x, p) if x.ndim == 1 else x) * g, max(0.0, t))
-    for c in ('not_', 'about', 'sci', 'mean', 'but', 'andno', 'then', 'so1', 'you', 'so2'): P(gentle_whoosh(r), CUT[c] - 0.25, 0.24)
-    for c in ('on', 'inb'): P(gentle_whoosh(r, dur=0.4), CUT[c] - 0.15, 0.2)
-    # the trumpet motif
+    HARD = ('not_', 'no', 'they', 'one', 'anc')
+    for c in CUT:
+        if c in HARD: P(G.wood_crack(r), CUT[c] - 0.02, 0.05)                                                                          # punch-in hit
+        else: P(gentle_whoosh(r, dur=0.35), CUT[c] - 0.18, 0.2)                                                                           # whip
+    # the trumpet motif: hook, held on, the last call fading, and the loop tail
     P(trumpet(r, 1.5, 250, 1.9), 3 / 30, 0.95); P(trumpet(r, 1.6, 240, 2.0), ws('held'), 0.9)
-    v0 = ws('vanished'); P(trumpet(r, 1.2, 220, 1.6, 0.6), v0 - 0.6, 0.4); P(lp(trumpet(r, 1.4, 210, 1.5), 1200), v0 + 0.5, 0.18)        # the last call, echoing away
-    P(lp(trumpet(r, 1.8, 230, 1.8), 2400), ws('old') + 0.2, 0.55); P(lp(trumpet(r, 1.8, 230, 1.8), 1200), ws('old') + 0.75, 0.2)          # payoff echo
-    P(trumpet(r, 0.7, 330, 1.4, 0.7), ws('myth') + 0.15, 0.35)                                                                             # tiny squeak -> big
-    # Giza: breeze, rope creaks, heavy footfalls, worker gasp, record scratch
-    P(G.breeze(CUT['on'], r, 0.5, bright=1400), 0, 0.05); [P(G.creak(0.35, r), 0.4 + i * 0.6, 0.04, -0.3) for i in range(int(CUT['not_'] / 0.6))]
+    v0 = ws('vanished'); P(trumpet(r, 1.2, 220, 1.6, 0.6), v0 - 0.4, 0.4); P(lp(trumpet(r, 1.4, 210, 1.5), 1200), v0 + 0.5, 0.18)
+    P(trumpet(r, 1.2, 250, 1.9), ws('remember') - 0.15, 0.6)
+    # Giza: breeze, rope creaks, heavy footfalls, worker gasp, record scratch (also under the loop tail)
+    for a, b in ((0, CUT['on']), (CUT['so'], DUR)):
+        P(G.breeze(b - a, r, 0.5, bright=1400), a, 0.05); [P(G.creak(0.35, r), a + 0.4 + i * 0.6, 0.04, -0.3) for i in range(int((b - a) / 0.6))]
     k = 0
     while k * 0.95 < CUT['not_']: P(footfall(r), 0.15 + k * 0.95, 0.35, -0.1); k += 1
+    k = 0
+    while CUT['so'] + k * 0.95 < DUR - 0.3: P(footfall(r), CUT['so'] + 0.15 + k * 0.95, 0.3, -0.1); k += 1
     P(G.whoa(r), ws('built'), 0.08, -0.3); P(G.whoa(r), ws('built') + 0.1, 0.06, 0.3); P(scratch(r), ws('not') - 0.05, 0.5)
-    # map table: paper rustle, candle, rising water, tiny trumpet on the island, sinking mainland herd
-    P(paper(r), CUT['on'] + 0.05, 0.2); P(G.bubbles(max(0.5, ws('stranded') - ws('rising')), r, 18), ws('rising'), 0.08); P(G.water_bed(ws('stranded') - ws('rising') + 1, r, 0.5), ws('rising'), 0.06)
-    P(paper(r), CUT['mean'] + 0.05, 0.16); [P(pop(r), ws('everywhere') + i * 0.22, 0.12, (i % 3 - 1) * 0.4) for i in range(6)]
-    # island: Arctic wind + waves (all island shots), herd footfalls and pops for the counter, sparkle
-    for a, b in ((CUT['sci'], CUT['mean']), (CUT['but'], CUT['inb']), (CUT['you'], CUT['so2'])):
+    # map table: paper rustle, rising water, sinking mainland herd
+    P(paper(r), CUT['on'] + 0.05, 0.2); P(G.bubbles(max(0.5, ws('stranding') - ws('rising')), r, 18), ws('rising'), 0.08); P(G.water_bed(ws('stranding') - ws('rising') + 1, r, 0.5), ws('rising'), 0.06)
+    P(paper(r), CUT['whl'] + 0.05, 0.16); [P(pop(r), ws('mainland') + i * 0.18, 0.12, (i % 3 - 1) * 0.4) for i in range(6)]
+    # island: Arctic wind + waves, herd counter pops, footfalls as the herd grows
+    for a, b in ((CUT['strand'], CUT['whl']), (CUT['this'], CUT['a2']), (CUT['a2'], CUT['so'])):
         P(G.breeze(b - a, r, 0.8, bright=700), a, 0.07); P(G.water_bed(b - a, r, 0.3), a, 0.04)
     for i in range(8): P(pop(r), ws('herd') + i * 0.1, 0.12, (i % 3 - 1) * 0.3)
-    for i in range(10): P(footfall(r, 0.7), ws('grew') + i * 0.18, 0.12, (i % 3 - 1) * 0.4)
-    P(G.wood_crack(r), ws('myth'), 0.1); P(boom(r, 0.5), ws('myth'), 0.1)
-    P(G.breeze(CUT['so1'] - CUT['then'], r, 1.2, bright=600), CUT['then'], 0.1)                                                        # vanish wind
+    for i in range(10): P(footfall(r, 0.7), ws('held') + i * 0.18, 0.12, (i % 3 - 1) * 0.4)
+    P(G.breeze(CUT['hunt'] - CUT['then'], r, 1.2, bright=600), CUT['then'], 0.1)                                                         # vanish wind
     # hunters: waves, boat scrape, nope bonk
-    P(G.water_bed(CUT['inb'] - CUT['so1'], r, 0.8), CUT['so1'], 0.08); P(G.creak(0.8, r), ws('hunters') - 0.5, 0.08, 0.3); P(bonk(r), ws('nope'), 0.12)
-    # lab: hum, pops for the weeded mutations
-    P(hum(CUT['you'] - CUT['inb'], r), CUT['inb'], 0.03); P(ting(r, 2637), ws('twenty'), 0.08)
-    for i, d in enumerate([0, 6, 11, 17, 21]): P(pop(r), ws('weeding') + d / 30, 0.18, (i - 2) * 0.2)
+    P(G.water_bed(CUT['a2'] - CUT['hunt'], r, 0.8), CUT['hunt'], 0.08); P(G.creak(0.8, r), ws('hunters') - 0.3, 0.08, 0.3); P(bonk(r), ws('nope'), 0.12)
     # storm: rain, thunder, ice crackle
-    P(rain(CUT['so2'] - ws('rain') + 0.6, r), ws('rain') - 0.3, 0.06)
-    for x in ('disease', 'rain', 'everyone'): P(thunder(r), ws(x), 0.3)
+    P(rain(CUT['so'] - ws('rain') + 0.6, r), ws('rain') - 0.3, 0.06)
+    for x in ('disaster', 'disease', 'everyone'): P(thunder(r), ws(x), 0.3)
     P(crackle(r, 1.2), ws('froze'), 0.25); P(crackle(r, 1.0), ws('ice'), 0.2)
-    # payoff: desert night crickets, fire crackle
-    P(G.crickets(DUR - CUT['so2'], r), CUT['so2'], 0.05); P(crackle(r, DUR - CUT['so2']), CUT['so2'], 0.03)
     return buf
 
 if __name__ == "__main__":
