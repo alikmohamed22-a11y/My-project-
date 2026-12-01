@@ -30,9 +30,10 @@ for i in range(len(T)):  # interpolate gaps
 W = [{'w': SCRIPT[i], 's': round(T[i][0], 3), 'e': round(max(T[i][1], T[i][0] + 0.08), 3)} for i in range(len(SCRIPT))]
 print('aligned', len(W), 'script words,', miss, 'interpolated')
 LEAD = 0.1
+TAIL = 0.35  # [CL] loop ending: '...because' flows straight back into 'The first speeding ticket'
 def after(word, k=0):
     hits = [i for i, w in enumerate(W) if norm(w['w']) == word]; i = hits[k]; return (W[i]['e'] + W[i + 1]['s']) / 2
-INS = [(after('hour'), 0.12), (after('england'), 0.1), (after('carriage'), 0.15), (after('two'), 0.2), (after('miles', 2), 0.12), (after('him'), 0.22), (after('horse'), 0.18), (after('costs'), 0.2), (after('changed'), 0.12), (after('brighton'), 0.15), (after('november'), 0.25)]
+INS = [(after('hour'), 0.12), (after('ninetysix'), 0.1), (after('carriage'), 0.12), (after('two'), 0.15), (after('him'), 0.18), (after('horse'), 0.15), (after('costs'), 0.15), (after('brighton'), 0.1), (after('november'), 0.15)]  # [CL] 35-40 s rework: short beats only
 cut = []
 for t, d in INS:
     i0, i1 = int((t - 0.1) * SR), int((t + 0.1) * SR); w = int(0.01 * SR)
@@ -41,7 +42,7 @@ for t, d in INS:
 cut.sort()
 pieces, last = [np.zeros(int(LEAD * SR))], 0
 for k, d in cut: pieces += [m[last:k], np.zeros(int(d * SR))]; last = k
-pieces += [m[last:], np.zeros(int(1.3 * SR))]
+pieces += [m[last:], np.zeros(int(TAIL * SR))]
 y = np.concatenate(pieces)
 def shift(t): return t + LEAD + sum(d for k, d in cut if k / SR <= t)
 for w in W: w['s'] = round(shift(w['s']), 3); w['e'] = round(shift(w['e'] - 0.001), 3)

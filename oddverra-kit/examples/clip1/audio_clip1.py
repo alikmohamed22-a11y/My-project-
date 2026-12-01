@@ -19,7 +19,7 @@ def T(w, k=0):
     h = [x for x in W if ''.join(ch for ch in x['w'].lower() if ch.isalnum()) == w]; return h[min(k, len(h) - 1)]['s'] if h else 0.0
 B = 60 / 124
 COURT = (T('in', 2) - 0.1, T('in', 2) + B * 2)          # music drops out for the "In court" beat
-PAY = T('eight', 2)
+PAY = T('eight')  # [CL] rework: the brass hit lands on the hook's '8 MPH'
 
 def clap(r, vel=0.6):
     t = tt(0.25); n = r.standard_normal(len(t)); env = sum(np.exp(-np.clip(t - d, 0, None) / 0.012) * (t >= d) for d in (0, 0.011, 0.022)) + np.exp(-t / 0.09) * 0.5
@@ -67,12 +67,12 @@ def sfx():
         if t < 0 or t > DUR: return
         x = np.asarray(x, float); place(buf, (pan(x, p) if x.ndim == 1 else x) * g, t)
     # --- story panel
-    cuts = ['january', 'kent', 'walter', 'paddock', 'brandnew', ('his', 1), ('the', 2), 'so', ('on', 0), ('and', 0), 'reportedly', ('and', 1), ('in', 2), 'including', ('the', 3), 'but', ('the', 5), ('and', 2), 'you', 'all']
+    cuts = ['going', 'kent', 'eighteen', 'walter', 'paddock', 'brandnew', ('the', 1), 'so', 'hops', ('and', 0), 'reportedly', ('and', 1), ('in', 2), 'including', ('the', 2), 'that', ('the', 3), ('and', 2), 'run', 'they', ('and', 3)]  # [CL] 35-40 s rework shot starts
     for c in cuts: P(gentle_whoosh(r, 0.45, 0.35), (T(*c) if isinstance(c, tuple) else T(c)) - 0.22, 0.18)
-    P(engine(T('his', 1) + 3.0, r, rate=9.0), 0.0, 0.28, -0.1)                         # putt-putt through the village scenes
+    P(engine(T('and', 0), r, rate=9.0), 0.0, 0.26, -0.1)                               # putt-putt: hook + village scenes
     P(engine(T('in', 2) - T('and', 0), r, rate=10.0), T('and', 0), 0.24, 0.1)            # ... and on the lane chase
-    P(engine(DUR - T('all'), r, rate=9.0), T('all'), 0.22)
-    for w, k in (('eight', 0), ('eight', 1), ('two', 0), ('catches', 0), ('four', 0), ('shilling', 0), ('fourteen', 0), ('eight', 2)): P(bonk(r), T(w, k) - 0.03, 0.4)
+    P(engine(DUR - T('that'), r, rate=9.0), T('that'), 0.22)                            # new law, Brighton run, and the loop back to the hook
+    for w, k in (('eight', 0), ('two', 0), ('catches', 0), ('four', 0), ('shilling', 0), ('jumped', 0), ('fourteen', 0)): P(bonk(r), T(w, k) - 0.03, 0.4)
     wh = I.whistle([(0, 0.25, 96, 0.9), (0.3, 0.5, 96, 1.0)], r)                        # police whistle on "constable"
     P(wh[1], T('constable') + wh[0], 0.18, 0.2)
     P(ting(r, 2350), T('bicycle') + 0.05, 0.25, 0.2); P(ting(r, 2350), T('bicycle') + 0.25, 0.2, 0.2)

@@ -1,6 +1,6 @@
 #!/bin/bash
-# [CL] Oddverra split-screen Short #1 chain ("The first speeding ticket was for 8 mph"). Waits for the calendar chain DONE/FAILED (keeps
-# waiting while /root/shorts/calendar/chain_status.txt is missing), then:
+# [CL] Oddverra split-screen Short #1 chain ("The first speeding ticket was for 8 mph"). Waits for the alarm chain DONE/FAILED (keeps
+# waiting while /root/shorts/alarm/chain_status.txt is missing), then:
 #  1. renders the reusable STUNT LIBRARY (/root/shorts/stuntlib, 2700 f = 90 s at 1080x960, RS=2 WORKERS=2, resume + PIL verify passes),
 #     encodes /root/shorts/stuntlib/out/stunt_library.mp4 (x264 CRF 16, kept as an asset), writes out/events.json, deletes its frames;
 #  2. needs the voice: if work/words.json / audio/mix.wav / work/captions.ass are missing it runs voice_steps.sh as soon as
@@ -29,9 +29,9 @@ for f in sorted(os.listdir(d)):
 print('removed broken', bad)
 PY
 }
-echo "WAITING for calendar $(date)" > chain_status.txt  # RESUME: frames already rendered are kept (render.mjs RESUME=1)
+echo "WAITING for alarm $(date)" > chain_status.txt  # RESUME: frames already rendered are kept (render.mjs RESUME=1)
 while true; do
-  b=$(st /root/shorts/calendar/chain_status.txt)
+  b=$(st /root/shorts/alarm/chain_status.txt)
   case "$b" in DONE*|FAILED*) break;; esac
   timeout 60 tail -f /dev/null
 done
@@ -99,13 +99,15 @@ PY
 ) || { echo "FAILED audio" > chain_status.txt; exit 1; }
 mkdir -p "$SP"
 # story frames (2160x1920) -> 1080x960 top; stunt library from LIB_OFF -> bottom; a thin divider on the seam (dark edge + light core)
-SPLIT="[0:v]scale=1080:960:flags=lanczos,setsar=1[top];[1:v]setpts=PTS-STARTPTS,fps=30,scale=1080:960,setsar=1[bot];[top][bot]vstack=inputs=2,drawbox=x=0:y=955:w=1080:h=10:color=0x1a1430@0.75:t=fill,drawbox=x=0:y=958:w=1080:h=4:color=0xf6f2e6@0.95:t=fill"
+SPLIT="[0:v]scale=1440:1280:flags=lanczos,setsar=1[top];[1:v]setpts=PTS-STARTPTS,fps=30,scale=1440:1280:flags=lanczos,setsar=1[bot];[top][bot]vstack=inputs=2,drawbox=x=0:y=1273:w=1440:h=14:color=0x1a1430@0.75:t=fill,drawbox=x=0:y=1277:w=1440:h=6:color=0xf6f2e6@0.95:t=fill"
+# 1440x2560 deliverables (YouTube gives >=1440p Shorts its higher-quality encode); bitrate sized to stay under ~47 MB
+VBR=$(python3 -c "print(min(9500, int(47*8000/($NF/30)) - 220))")
 for v in no_captions captions; do
-  echo "ENCODING 1080 $v $(date)" > chain_status.txt
+  echo "ENCODING 1440 $v $(date)" > chain_status.txt
   vf="$SPLIT"; [ $v = captions ] && vf="$vf,ass=work/captions.ass:fontsdir=/root/shorts/fonts"
   O="$SP/${NAME}_$v.mp4"
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -ss $LIB_OFF -t $DUR -i $LIB/out/stunt_library.mp4 -filter_complex "$vf[v]" -map "[v]" -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
-  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -ss $LIB_OFF -t $DUR -i $LIB/out/stunt_library.mp4 -i audio/final.wav -filter_complex "$vf[v]" -map "[v]" -map 2:a -c:v libx264 -preset slower -b:v 5.5M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -ss $LIB_OFF -t $DUR -i $LIB/out/stunt_library.mp4 -filter_complex "$vf[v]" -map "[v]" -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 1 -passlogfile out/x264_$v -an -f null /dev/null &&
+  nice ffmpeg -v error -y -framerate 30 -i frames/f%04d.jpg -ss $LIB_OFF -t $DUR -i $LIB/out/stunt_library.mp4 -i audio/final.wav -filter_complex "$vf[v]" -map "[v]" -map 2:a -c:v libx264 -preset slower -b:v ${VBR}k -maxrate $((VBR*3/2))k -bufsize $((VBR*2))k -pix_fmt yuv420p -pass 2 -passlogfile out/x264_$v -c:a aac -b:a 192k -movflags +faststart -metadata title="$TITLE" -shortest "$O" || { echo "FAILED encode $v" > chain_status.txt; exit 1; }
 done
 rm -f out/x264_*
 ok=1; for v in captions no_captions; do s=$(stat -c %s "$SP/${NAME}_$v.mp4" 2>/dev/null || echo 0); [ "$s" -gt 1000000 ] && [ "$s" -lt 52428800 ] || ok=0; done
@@ -118,7 +120,7 @@ Q="$SP/${NAME}_captions.mp4"
 { ls -la "$SP"/${NAME}_*.mp4
   ffprobe -v error -show_entries format=duration:stream=width,height,codec_name,bit_rate -of compact "$Q"
   echo "freeze/black:"; ffmpeg -hide_banner -i "$Q" -vf freezedetect=n=0.002:d=0.4,blackdetect=d=0.1 -an -f null - 2>&1 | grep -E "freeze_(start|duration)|black_start" || echo none
-  echo "freeze/black (story panel only):"; ffmpeg -hide_banner -i "$Q" -vf crop=1080:950:0:0,freezedetect=n=0.002:d=0.4 -an -f null - 2>&1 | grep -E "freeze_(start|duration)" || echo none
+  echo "freeze/black (story panel only):"; ffmpeg -hide_banner -i "$Q" -vf crop=1440:1266:0:0,freezedetect=n=0.002:d=0.4 -an -f null - 2>&1 | grep -E "freeze_(start|duration)" || echo none
   ffmpeg -hide_banner -i "$Q" -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2
   echo "mpdecimate drops:"; ffmpeg -i "$Q" -vf "scale=270:480,mpdecimate=hi=64*4:lo=64:frac=0.1" -f null - -loglevel debug 2>&1 | grep " drop " | grep -o "pts_time:[0-9.]*" | cut -d: -f2 > out/drops.txt
   python3 - <<'PY'

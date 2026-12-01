@@ -1,15 +1,18 @@
 The first speeding ticket ever was for going eight miles an hour.
-January eighteen ninety-six. Kent, England. Walter Arnold roars through the village of Paddock Wood in his brand-new horseless carriage.
-His speed? Eight miles an hour. The limit in town? Two.
-So a police constable hops on his bicycle and gives chase, reportedly for five miles.
-And he catches him!
+Kent, England, eighteen ninety-six.
+Walter Arnold roars through Paddock Wood in his brand-new horseless carriage.
+The limit in town?
+Two!
+So a police constable hops on his bicycle and gives chase, reportedly for five miles, and catches him!
 In court, Arnold faces four charges, including driving without a horse.
-The fine for speeding? One shilling, plus costs.
-But that same year, the law changed. The limit jumped to fourteen miles an hour, and drivers celebrated with a run from London to Brighton.
-You see, they still drive that run every November.
-All because a cop on a bicycle caught a car doing eight.
-(128 words. ElevenLabs Jesse 4N8zjn9tVNuDEBFWVHAq, eleven_v4; numbers spelled out for TTS; voice_steps.sh: silenceremove (0.18 s, -42 dB) +
- atempo 1.15, faster-whisper small.en, splice.py aligns the ASR onto the script tokens + short beat pauses, mkwords.py -> web/cl_words.js.
+The fine for speeding?
+One shilling, plus costs.
+That same year, the limit jumped to fourteen, and drivers celebrated with a run from London to Brighton.
+They still drive it every November.
+And it all started because...
+(98 words, 36.7 s; reworked Dec 2026 to the 35-40 s format: hook card "THE 1ST SPEEDING TICKET: 8 MPH!" in frame 0, loop ending
+ "And it all started because..." -> "The first speeding ticket...", last frame = frame 0 picture. ElevenLabs Jesse 4N8zjn9tVNuDEBFWVHAq, eleven_v4; numbers spelled out for TTS; voice_steps.sh: silenceremove (0.18 s, -42 dB) +
+ atempo 1.05, faster-whisper small.en, splice.py aligns the ASR onto the script tokens + short beat pauses + 0.35 s tail, mkwords.py -> web/cl_words.js.
  Split-screen: story panel 1080x960 (?ph=960) over the stunt library from LIB_OFF = 12.8 s (car mid-air off mega-ramp A in the first second;
  the clip ends on the truck-ramp approach of jump C, which loops into the opening jump).
  Sets cl_sets.js at origins (-160000,0,0/800/1600) village/lane/court and (-162500,0,0) brighton; stunt city at (-165000,0,0).

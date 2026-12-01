@@ -204,18 +204,18 @@ function buildBrighton(root, carSrc) { const R = PT.rng(1414), K = new Kit(), PF
 
 // ================================================================= lights / grade
 const SET_LIGHT = {
-  village: { top: '#6a8ad0', hor: '#ffe0c0', fog: '#e8dcd0', fogN: 30, fogF: 180, sky: '#a8b8e8', ground: '#5a5a58', hemiI: 0.95, fillCol: '#7a8ae0', fillI: 0.38, sunCol: '#ffd8a8', sunI: 3.0, az: -130, el: 16, disc: '#fff0c8', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff4ea', fxTint: '#fff6ee', shafts: 0.3 },
+  village: { top: '#6a8ad0', hor: '#ffe0c0', fog: '#e0d4c8', fogN: 55, fogF: 320, sky: '#a8b8e8', ground: '#5a5a58', hemiI: 0.95, fillCol: '#7a8ae0', fillI: 0.38, sunCol: '#ffd8a8', sunI: 3.0, az: -130, el: 16, disc: '#fff0c8', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff4ea', fxTint: '#fff6ee', shafts: 0.3 },
   villageEve: { top: '#3a4aa0', hor: '#ffa070', fog: '#e89a80', fogN: 26, fogF: 160, sky: '#c0a0d8', ground: '#4a3a40', hemiI: 0.8, fillCol: '#6a6ad0', fillI: 0.4, sunCol: '#ffa060', sunI: 2.8, az: -60, el: 7, disc: '#ffe0b0', discSize: 0.006, clouds: true, stars: 0, shadow: true, cardTint: '#fff0e0', fxTint: '#fff4ea', shafts: 0.5 },
-  lane: { top: '#5a8ae0', hor: '#d8ecff', fog: '#d0e0f0', fogN: 40, fogF: 260, sky: '#a0c0f0', ground: '#5a6a4a', hemiI: 1.0, fillCol: '#7a8ae0', fillI: 0.34, sunCol: '#fff0d8', sunI: 3.2, az: -150, el: 24, disc: '#fff6e0', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff8f0', fxTint: '#fff8f0', shafts: 0 },
-  court: { top: '#000000', hor: '#3a2418', fog: '#3a2418', fogN: 12, fogF: 50, sky: '#ffd8b0', ground: '#4a3028', hemiI: 0.78, fillCol: '#7a70d0', fillI: 0.36, sunCol: '#ffe0b8', sunI: 2.4, az: -110, el: 30, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#fff0e2', fxTint: '#ffffff', shafts: 0.7 },
-  brighton: { top: '#4a7ad8', hor: '#ffe0b8', fog: '#f0d8c0', fogN: 40, fogF: 260, sky: '#a8b8f0', ground: '#5a5a48', hemiI: 0.95, fillCol: '#7080e0', fillI: 0.36, sunCol: '#ffd8a0', sunI: 3.1, az: -140, el: 18, disc: '#fff0c8', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff4ea', fxTint: '#fff6ee', shafts: 0.3 },
+  lane: { top: '#5a8ae0', hor: '#d8ecff', fog: '#c8dcf0', fogN: 70, fogF: 420, sky: '#a0c0f0', ground: '#5a6a4a', hemiI: 1.0, fillCol: '#7a8ae0', fillI: 0.34, sunCol: '#fff0d8', sunI: 3.2, az: -150, el: 24, disc: '#fff6e0', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff8f0', fxTint: '#fff8f0', shafts: 0 },
+  court: { top: '#000000', hor: '#3a2418', fog: '#3a2418', fogN: 12, fogF: 50, sky: '#ffd8b0', ground: '#4a3028', hemiI: 1.0, fillCol: '#7a70d0', fillI: 0.6, sunCol: '#ffe0b8', sunI: 2.4, az: -110, el: 30, disc: '#000000', clouds: false, shadow: true, stars: 0, cardTint: '#fff0e2', fxTint: '#ffffff', shafts: 0.7 },
+  brighton: { top: '#4a7ad8', hor: '#ffe0b8', fog: '#e8d0b8', fogN: 70, fogF: 400, sky: '#a8b8f0', ground: '#5a5a48', hemiI: 0.95, fillCol: '#7080e0', fillI: 0.36, sunCol: '#ffd8a0', sunI: 3.1, az: -140, el: 18, disc: '#fff0c8', discSize: 0.003, clouds: true, stars: 0, shadow: true, cardTint: '#fff4ea', fxTint: '#fff6ee', shafts: 0.3 },
 };
-const SET_GRADE = {
-  village: { look: 'golden', over: { exp: 1.06, con: 1.2, sat: 1.12, tS: ['#2a3a8a', 0.18], tH: ['#ffd0a0', 0.1], bloom: [0.42, 0.76], hal: [0.22, '#ffb070'], vig: [0.3, 0.46, '#1e1a3a'] } },
-  villageEve: { look: 'golden', over: { exp: 1.06, con: 1.22, sat: 1.16, tS: ['#3a2a8a', 0.2], tH: ['#ffb070', 0.14], bloom: [0.42, 0.74], hal: [0.28, '#ff9050'], vig: [0.34, 0.46, '#1e1a3a'] } },
-  lane: { look: 'golden', over: { exp: 1.04, con: 1.18, sat: 1.12, tS: ['#2a3a8a', 0.16], tH: ['#fff0c0', 0.08], bloom: [0.4, 0.78], hal: [0.2, '#ffc080'], vig: [0.3, 0.46, '#1e1a3a'] } },
-  court: { look: 'office', over: { exp: 1.12, con: 1.22, sat: 1.12, lift: [0.035, 0.02, 0.04], tS: ['#3a2a6a', 0.2], tH: ['#ffc888', 0.12], bloom: [0.44, 0.72], hal: [0.3, '#ff9a50'], vig: [0.36, 0.44, '#14081a'] } },
-  brighton: { look: 'golden', over: { exp: 1.06, con: 1.2, sat: 1.16, tS: ['#2a3a8a', 0.16], tH: ['#ffd0a0', 0.1], bloom: [0.42, 0.76], hal: [0.22, '#ffb070'], vig: [0.3, 0.46, '#1e1a3a'] } },
+const SET_GRADE = { /* [CL] rework: no milky lift, deeper shadows, richer colour (was exp 1.06 con 1.2 sat 1.12 on golden's lifted blacks) */
+  village: { look: 'golden', over: { exp: 1.07, con: 1.34, sat: 1.24, satS: 0.96, lift: [0.012, 0.008, 0.018], tS: ['#2a3a8a', 0.16], tH: ['#ffd0a0', 0.1], bloom: [0.34, 0.82], hal: [0.18, '#ffb070'], vig: [0.34, 0.46, '#120e2a'] } },
+  villageEve: { look: 'golden', over: { exp: 1.07, con: 1.34, sat: 1.2, satS: 0.96, lift: [0.014, 0.008, 0.02], tS: ['#3a2a8a', 0.18], tH: ['#ffb070', 0.12], bloom: [0.36, 0.8], hal: [0.22, '#ff9050'], vig: [0.38, 0.46, '#120e2a'] } },
+  lane: { look: 'golden', over: { exp: 1.06, con: 1.34, sat: 1.26, satS: 0.96, lift: [0.012, 0.008, 0.018], y: [0.6, 0.09, 1.4, -0.01], tS: ['#2a3a8a', 0.14], tH: ['#fff0c0', 0.08], bloom: [0.32, 0.84], hal: [0.16, '#ffc080'], vig: [0.34, 0.46, '#120e2a'] } },
+  court: { look: 'office', over: { exp: 1.2, con: 1.32, sat: 1.2, satS: 0.96, lift: [0.012, 0.006, 0.016], tS: ['#3a2a6a', 0.18], tH: ['#ffc888', 0.12], bloom: [0.4, 0.76], hal: [0.26, '#ff9a50'], vig: [0.38, 0.44, '#0e0614'] } },
+  brighton: { look: 'golden', over: { exp: 1.07, con: 1.34, sat: 1.26, satS: 0.96, lift: [0.012, 0.008, 0.018], tS: ['#2a3a8a', 0.14], tH: ['#ffd0a0', 0.1], bloom: [0.34, 0.82], hal: [0.18, '#ffb070'], vig: [0.34, 0.46, '#120e2a'] } },
 };
 
 export function buildCL(ctx) {
