@@ -1,0 +1,9 @@
+585a586,591
+>   const mbStamps = () => { const NS = op.stamps ?? o.stamps; if (!NS || BACKB) return; /* [MB-cast] parcel-post stamps pinned on the coat front */ const SS = [[-0.42, 0.3, -0.18, '#c8323c'], [0.06, 0.2, 0.12, '#2a7a4a'], [0.4, 0.46, -0.08, '#2a5ab8'], [-0.12, 0.62, 0.2, '#c8323c']].slice(0, NS);
+>     for (const [dx, dy, rot, col] of SS) { const px = cx + dx * TW, py = shY + dy * (hipY - shY); if (tV(px, py) < -6) continue; const X = (BACKB ? tXb : tX)(px, py), sz = Math.max(16, TW * 0.24);
+>       g.save(); g.translate(X, py); g.rotate(rot); g.fillStyle = 'rgba(20,10,20,0.28)'; g.fillRect(-sz * 0.5 + 3, -sz * 0.6 + 4, sz, sz * 1.2); g.fillStyle = '#fbf6ea'; g.fillRect(-sz * 0.5, -sz * 0.6, sz, sz * 1.2);
+>       g.fillStyle = col; g.fillRect(-sz * 0.36, -sz * 0.46, sz * 0.72, sz * 0.92); g.fillStyle = '#fbf6ea'; g.beginPath(); g.arc(0, -sz * 0.08, sz * 0.2, 0, TAU); g.fill(); g.fillStyle = col; g.fillRect(-sz * 0.26, sz * 0.24, sz * 0.52, sz * 0.08);
+>       g.fillStyle = mixc(o.shirt, INK, 0.2); for (let k = 0; k <= 5; k++) { for (const yy of [-sz * 0.6, sz * 0.6]) { g.beginPath(); g.arc(-sz * 0.5 + k * sz / 5, yy, sz * 0.045, 0, TAU); g.fill(); } for (const xx of [-sz * 0.5, sz * 0.5]) { g.beginPath(); g.arc(xx, -sz * 0.6 + k * sz * 1.2 / 5, sz * 0.045, 0, TAU); g.fill(); } }
+>       g.strokeStyle = INK; g.lineWidth = 1.4; g.strokeRect(-sz * 0.5, -sz * 0.6, sz, sz * 1.2); g.restore(); } };
+942a949
+>   mbStamps(); // [MB-cast]
