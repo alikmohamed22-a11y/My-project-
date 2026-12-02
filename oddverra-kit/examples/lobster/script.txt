@@ -1,0 +1,28 @@
+Lobster was once food for prisoners.
+In colonial New England, lobsters were so plentiful, they reportedly washed ashore in piles two feet high.
+Farmers spread them on fields as fertilizer. Fishermen used them as bait.
+And they were fed to servants, apprentices, and prisoners.
+Legend says servants even got contracts limiting lobster to twice a week... but historians can't find a single one.
+Then, in the eighteen hundreds, railroads served it to inland travelers who'd never heard its reputation.
+To them, it was exotic.
+Canneries and overfishing made lobsters scarce, and prices soared.
+So next time you crack a pricey claw, remember:
+(loops to "Lobster was once food for prisoners.")
+(102 words. ElevenLabs Jesse 4N8zjn9tVNuDEBFWVHAq, eleven_v4, generations_count 1, ONE take (take1, no retry needed: whisper reads it
+ back word for word). audio/voice_prep.sh 1: silenceremove 0.18 s -42 dB + atempo 1.15, faster-whisper word times, splice.py beat pauses
+ -> voice.wav 36.56 s + work/words.json; work/beats.py -> web/ls_beats.js (NF 1097 = 36.6 s); captions; audio_lobster.py stems + mix.py.)
+Facts (2+ sources each; hedged where shaky):
+ - Piles up to two feet high washed ashore: History.com "A Taste of Lobster History" ("reportedly wash ashore in piles up to 2 feet high");
+   Daniel Luzer, Pacific Standard "How Lobster Got Fancy" (Massachusetts Bay Colony, "two-foot-high piles"); New England Historical Society
+   (Plymouth, "sometimes 2 feet high"). Said with "reportedly".
+ - Fertilizer and bait: History.com (Native peoples used lobsters to fertilize crops and bait hooks); Mother Jones "How the Lobster Clawed
+   Its Way Up" (shells on fields; William Wood: Indigenous people caught them "to baite their hooks"); PBS/WHYY segment.
+ - Fed to servants, apprentices, prisoners: History.com ("routinely fed to prisoners, apprentices, slaves and children"); Luzer (servants
+   or prisoners). Food historian Sandy Oliver (Island Institute; NEHS) argues even this is overstated, so the video keeps it general.
+ - The "twice a week" servant contracts: said ONLY as a legend. Sandy Oliver: "No minutes of these indignation meetings, nor ordinances...
+   have ever emerged" (NEHS), and the tale was told about salmon first (Island Institute, 1893 town history); Kathleen Curtin: "not a shred
+   of documentation" (MIT Sea Grant "Lobster Lore"). History.com also calls it alleged.
+ - Railroads + inland travellers: Luzer (railway managers served it to inland passengers as a rare dish; they didn't know its reputation).
+ - Canneries + overfishing + prices: Mother Jones (first Maine cannery 1841; 23 canneries by 1870; lobsters too small; prices quadrupled
+   1889-1898); NEHS (half-pound lobsters canned by 1880); Maine Atlas (canning boom); History.com (prices began rising in the 1880s).
+ - Pinned-comment fact: live lobsters are blue-green/brown and turn red only when cooked (astaxanthin; common knowledge, any biology source).
