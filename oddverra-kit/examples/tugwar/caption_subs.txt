@@ -1,0 +1,1 @@
+nineteen-hundred=>1900;nineteen-twenty=>1920;nineteen-oh-eight=>1908

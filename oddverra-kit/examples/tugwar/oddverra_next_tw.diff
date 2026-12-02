@@ -1,0 +1,33 @@
+--- /root/shorts/velcro/web/oddverra_next.js	2026-11-18 15:50:58.649807503 +0000
++++ web/oddverra_next.js	2026-12-02 07:18:44.156723645 +0000
+@@ -463,6 +463,13 @@
+     g.restore();
+     cel(g, polyPath(ring(Rt, bY - ch, 0.14, -Math.PI, Math.PI, 28)), mixc(hk, '#fff8ec', 0.1), 2.6, 0, 0, 0); // flat top
+     if (!BACKH) patrolVisor(hk); };
++  const custodian = () => { const hk = o.hatCol || '#161a30', bY = hy - HH * 0.42, Rc = HW * 0.84, ch = 150 * fz, hx0 = hcx - SN * 6 * fz; // [TW-cast] plain police helmet (no insignia: blank plate)
++    const dome = new Path2D(); dome.moveTo(hx0 - Rc, bY + 6 * fz); dome.bezierCurveTo(hx0 - Rc * 1.02, bY - ch * 0.75, hx0 - Rc * 0.42, bY - ch, hx0, bY - ch); dome.bezierCurveTo(hx0 + Rc * 0.42, bY - ch, hx0 + Rc * 1.02, bY - ch * 0.75, hx0 + Rc, bY + 6 * fz); dome.closePath();
++    const brim = ellP(hx0, bY + 6 * fz, Rc * 1.16, 12 * fz); cel(g, brim, mixc(hk, INK, 0.3), 3.0, 4, 2, 2); cel(g, dome, hk, 3.4, HW * 0.2, 4, 5);
++    g.save(); g.clip(dome); taper(g, [[hx0 - SG * Rc * 0.55, bY - ch * 0.8], [hx0 - SG * Rc * 0.78, bY - ch * 0.2]], 7, rgba(lt(hk, 0.5), 0.5), 0.3); line(g, [[hx0, bY - ch], [hx0, bY]], 1.6, mixc(hk, INK, 0.5)); g.restore();
++    cel(g, ellP(hx0, bY - ch - 6 * fz, 9 * fz, 8 * fz), '#d8dce6', 2.2, 0, 0, 0); // top knob
++    if (!BACKH) cel(g, ellP(hx0 + SN * Rc * 0.5, bY - ch * 0.42, 16 * fz * (1 - 0.5 * Math.abs(SN)), 19 * fz), '#d8dce6', 2.2, 2, 1, 0); // blank plate
++    taper(g, [[hx0 - Rc * 0.98, bY - 4 * fz], [hx0 + Rc * 0.98, bY - 4 * fz]], 3.2, mixc(hk, INK, 0.6), 0.2); };
+   const strawHat = () => { const hk = o.hatCol || '#dcbc74', bY = hy - HH * 0.6, Rb = HW * 1.5, Rc = HW * 0.76, ch = 62 * fz, pv = 18 * fz / Rb, hx0 = hcx - SN * 4 * fz;
+     const ring = (R, y, p, hf, p0, p1, n = 32) => Array.from({ length: n + 1 }, (_, i) => { const ps = p0 + (p1 - p0) * i / n; return [hx0 + R * Math.sin(ps), y + R * Math.cos(ps) * p + hf(ps - HY)]; });
+     const curl = (q) => -6 * fz * Math.sin(q) ** 2 + 4 * fz * Math.cos(q) ** 2;
+@@ -691,6 +698,7 @@
+   // op.tummy (both hands clutch the belly), op.count (free hand holds up a gold coin), op.point (near arm points forward/up, for a pointer stick).
+   const kchBeardSkip = (Y, th) => (BRD === 'burns' ? Y > 50 || Math.abs(th) < 1.12 || Math.cos(th + HY) < 0.05 || AH > 0.7 : BRD === 'chops' ? Y > 92 || Math.abs(th) < 0.78 || (Y > 70 && Math.abs(th) < 1.0) : false);
+   const kchArm = (s, S, ad) => {
++    if (op.tug != null) { const k = op.tug, E = ad(S, s * AL * 0.06, AL * (0.62 - 0.08 * k), AL * 0.42); return [S, E, ad(E, s * AL * 0.02, AL * (0.12 + 0.06 * k), AL * (0.78 - 0.1 * k))]; } // [TW-cast] tug-of-war grip: both arms forward, hands at belt height
+     if (op.grapple) { const k = op.grapple, E = ad(S, s * AL * 0.14, AL * (0.5 - 0.2 * k), AL * 0.5 * k); return [S, E, ad(E, s * AL * 0.02, -AL * 0.18 * k, AL * 0.75 * k)]; } // [LN-cast] wrestling tie-up: both arms forward at shoulder height
+     if (op.tummy) { const E = ad(S, s * AL * 0.5, AL * 0.58, AL * 0.3); return [S, E, [s * TW * 0.28, shY + AL * 1.0, AL * 0.7]]; }
+     if (op.cross && !(HOLD[op.prop] && s === PA)) { const E = ad(S, s * AL * 0.36, AL * 0.6, AL * 0.3); return [S, E, [-s * TW * 0.72, shY + AL * (s > 0 ? 0.56 : 0.66), AL * (s > 0 ? 0.85 : 0.7)]]; }
+@@ -1238,7 +1246,7 @@
+     cel(g, dome, hk, 3.6, HW * 0.14, HH * 0.08, 4); g.save(); g.clip(dome); const fc = mixc(hk, INK, 0.35); for (let k = -5; k <= 5; k++) { const a = k * 0.28 + HY; if (Math.cos(a) < 0.1) continue; const X = hcx + HW * Math.sin(a); taper(g, [[hcx + (X - hcx) * 0.4, hy - HH * 1.05], [X, hy + HH * (cut - 0.1)]], 1.4, fc, 0.1); }
+     const cb = new Path2D(); cb.rect(0, hy + HH * (cut - 0.2), 600, HH * 0.22); g.fillStyle = mixc(hk, '#ffffff', 0.12); g.fill(cb); taper(g, HMP(rel([[-1.1, cut - 0.2], [0, cut - 0.22], [1.1, cut - 0.2]])), 1.8, fc, 0.1); g.restore();
+     cel(g, ellP(hcx + SN * HW * 0.1, hy - HH * 1.14, 22 * fz, 20 * fz), o.pomCol || '#f2ece0', 3, 4, 3, 2); }
+-  if (o.hat === 'patrol') patrolCap(); if (o.hat === 'straw') strawHat(); if (o.headphones) headphones(); // [CASTRO-cast]
++  if (o.hat === 'patrol') patrolCap(); if (o.hat === 'straw') strawHat(); if (o.hat === 'custodian') custodian(); /* [TW-cast] */ if (o.headphones) headphones(); // [CASTRO-cast]
+   libHat(); // [LIB-cast]
+   kchHat(); // [KCH-cast]
+   einHat(); // [EIN-cast] press card / cap badge

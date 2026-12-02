@@ -1,0 +1,23 @@
+[TW] Tug-of-war was an Olympic sport (Oddverra short #26, 35-40 s loop format). 101 words, voice 37.1 s (ElevenLabs Jesse 4N8zjn9tVNuDEBFWVHAq,
+eleven_v4, ONE take, generations_count 1; silenceremove + atempo 1.08; splice.py adds 5 short beat pauses). Hook card in frame 0:
+"TUG-OF-WAR WAS AN OLYMPIC SPORT". Loop: "...So now you know:" -> "Tug-of-war was an Olympic sport."
+Script: see script_tts.txt.
+Facts (2+ sources each):
+- Olympic event at every Games 1900-1920 (1900, 1904, 1908, 1912, 1920; also 1906 Intercalated), then dropped: Wikipedia "Tug of war at the
+  Summer Olympics"; Topend Sports "Tug-of-War at the Olympics"; Olympedia event list.
+- 1900 Paris: gold to a mixed Danish/Swedish team (3 Danes: Aabye, Schmidt, Winckler; 3 Swedes: Nilsson, Soderstrom, Staaf), beating
+  Racing Club de France 2-0: Olympedia results/21100; Wikipedia; Topend Sports.
+- Teams entered as clubs (several per nation), 1908 medallists all British police teams: Wikipedia (entries made by clubs); Olympedia.
+- 1908 London: gold City of London Police, silver Liverpool Police, bronze Metropolitan Police K Division: Olympedia results/21122;
+  Wikipedia "Tug of war at the 1908 Summer Olympics"; Topend Sports.
+- Liverpool beat the USA on the first pull; the US protested the Liverpool men's footwear (service/duty boots); protest disallowed; the US
+  withdrew: Olympedia (Liverpool offered to pull again in stockinged feet; Liverpool Police Athletic Society said they were ordinary worn
+  duty boots); Wikipedia; Mental Floss / Papers Past newspaper accounts. The "so heavy they could barely lift their feet" detail is a 1908
+  account quoted by Topend Sports ("enormous shoes, so heavy ... it was with great effort they could lift their feet") -> said as "reportedly".
+  The brief's "hobnailed" wording is not in the sources (they say metal rims / iron heels / bars / cleats), so it is not used.
+  NOTE: the brief said Liverpool "was beaten by the US team": the sources say the opposite (Liverpool won the pull, the US withdrew).
+- Final: City of London Police beat Liverpool Police 2-0: Olympedia; Wikipedia.
+Sets tw_sets.js: stadium (-182000,0,0) moods stadiumDay/stadiumGold/stadiumDusk, park Paris 1900 (-182000,0,800). Cast tw_cast.js (team kits,
+TW_BOBBY with the new 'custodian' helmet, TW_JUDGE, TW_USMGR); pull pose = op.tug in oddverra_next.js + side view + backward card roll.
+Captions: CAP_N=3 python3 captions.py work/words.json work/captions.ass "$(cat work/caption_keys.txt)" "$(cat work/caption_subs.txt)".
+Mix: audio_tugwar.py stems, mix.py (music -6 dB, SFX <= -6 dB under voice); finish_chain.sh sets -14 LUFS.
