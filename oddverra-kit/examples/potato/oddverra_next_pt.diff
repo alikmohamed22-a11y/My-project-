@@ -1,0 +1,16 @@
+--- /root/shorts/velcro/web/oddverra_next.js	2026-11-18 15:50:58.649807503 +0000
++++ /root/shorts/potato/web/oddverra_next.js	2026-12-02 17:32:52.751223445 +0000
+@@ -1177,6 +1177,13 @@
+       const band = new Path2D(); band.rect(hx - HW, bY - 16 * fz, HW * 2, 14 * fz); g.save(); g.clip(dm); g.fillStyle = mixc(hk, '#7a5a8a', 0.3); g.fill(band); g.restore();
+       bandBow(HW * 0.8, bY - 9 * fz, mixc(hk, '#9a7aa8', 0.45));
+       taper(g, arcPts(hx - HW * 0.1 * SG, bY - 20 * fz, HW * 0.55, SG > 0 ? Math.PI * 1.15 : Math.PI * 1.6, SG > 0 ? Math.PI * 1.4 : Math.PI * 1.85, 5, 50 * fz), 4, 'rgba(255,255,255,0.28)', 0.3); }); }
++  if (o.hat === 'tricorn') { /* [RV-cast] 1775 cocked hat: low crown, raised back brim, front brim wall whose point follows the head yaw; o.trimCol = brim braid */ const hk = o.hatCol || '#26222c', bY = hy - HH * 0.6, fx = hx + HW * 0.75 * Math.sin(HY), sw = HW * (1.34 - 0.3 * Math.abs(Math.sin(HY))), bx = hx - HW * 0.35 * Math.sin(HY);
++    const bk = new Path2D(); bk.moveTo(hx - sw * 0.95, bY - 40 * fz); bk.quadraticCurveTo(bx, bY - 150 * fz, hx + sw * 0.95, bY - 40 * fz); bk.quadraticCurveTo(bx, bY - 70 * fz, hx - sw * 0.95, bY - 40 * fz); bk.closePath(); cel(g, bk, mixc(hk, '#3a2a7a', 0.18), 3, 4, 2, 2);
++    const cr2 = new Path2D(); cr2.moveTo(hx - HW * 0.8, bY + 4); cr2.bezierCurveTo(hx - HW * 0.86, bY - 112 * fz, hx + HW * 0.86, bY - 112 * fz, hx + HW * 0.8, bY + 4); cr2.closePath(); cel(g, cr2, hk, 3.2, 6, 3, 3);
++    const fw = new Path2D(); fw.moveTo(hx - sw, bY - 54 * fz); fw.quadraticCurveTo(hx - sw * 0.5 + (fx - hx) * 0.5, bY + 8 * fz, fx, bY + 22 * fz); fw.quadraticCurveTo(hx + sw * 0.5 + (fx - hx) * 0.5, bY + 8 * fz, hx + sw, bY - 54 * fz); fw.quadraticCurveTo(hx + sw * 0.45, bY - 18 * fz, fx, bY - 20 * fz); fw.quadraticCurveTo(hx - sw * 0.45, bY - 18 * fz, hx - sw, bY - 54 * fz); fw.closePath(); cel(g, fw, hk, 3.4, 6, 3, 3);
++    if (o.trimCol) { g.save(); g.lineCap = 'round'; g.lineWidth = 6 * fz; g.strokeStyle = o.trimCol; g.beginPath(); g.moveTo(hx - sw * 0.97, bY - 52 * fz); g.quadraticCurveTo(hx - sw * 0.45, bY - 20 * fz, fx, bY - 22 * fz); g.quadraticCurveTo(hx + sw * 0.45, bY - 20 * fz, hx + sw * 0.97, bY - 52 * fz); g.stroke(); g.restore(); }
++    if (o.cockade) { const cxk = hx + (fx - hx) * 0.2 - sw * 0.42, cyk = bY - 30 * fz; cel(g, ellP(cxk, cyk, 13 * fz, 13 * fz), o.cockade, 2.2, 2, 2, 0); }
++    taper(g, [[hx - sw * 0.6, bY - 26 * fz], [hx - sw * 0.2, bY - 4 * fz]], 3, 'rgba(255,255,255,0.22)', 0.3); }
+   if (o.hat === 'viking') { /* [VK-cast] Viking-age iron cap (Gjermundbu style: brow band, front ridge, rivets, top knob); o.horns = 1876 opera horns */ const hk = o.hatCol || '#7e7c86', bY = hy - HH * 0.34, R = HW * 1.05, fx = hx + R * 0.86 * Math.sin(HY);
+     const horn = (s2) => { const spread = Math.max(0.35, Math.abs(Math.cos(HY))), bx = hx + s2 * R * 0.84 * spread + R * 0.18 * Math.sin(HY), by = bY - 62 * fz, L = o.hornK || 1, C = [];
+       for (let i = 0; i <= 14; i++) { const t = i / 14, x = bx + s2 * (78 * t + 30 * t * t) * fz * L * spread, y = by - (30 * t + 120 * t * t) * fz * L; C.push([x, y]); }

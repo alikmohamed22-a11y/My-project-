@@ -1,0 +1,25 @@
+POTATO - "A fake guard made potatoes popular" (Oddverra short, 35-40 s loop format; voiced script = work/script_tts.txt)
+
+The potato became popular thanks to a fake security guard.
+People feared potatoes. France reportedly even banned growing them in 1748.
+In 1756, Prussia's Frederick the Great ordered officials to get peasants planting them.
+Legend says he guarded a royal potato field, so peasants decided it was valuable, and stole it. Historians call that a myth.
+In France, Antoine Parmentier, who ate potatoes as a prisoner in Prussia, reportedly tried that trick: guards on his field near Paris by day, gone at night.
+The story goes, locals stole the crop.
+He also hosted potato dinners for guests like Benjamin Franklin.
+Nothing sells like a guard. And that's how... (loops to the first line)
+
+FACT CHECK (2+ sources each; hedges kept on screen and in the voice)
+- 24 March 1756 Kartoffelbefehl ("potato order"): Frederick II sent a circular to Silesian district officials telling them to promote
+  potato growing and check that farmers complied; one of ~15 potato decrees. Sources: deutschlandmuseum.de (calendar 1756-03-24),
+  h2g2 "The King of Prussia and the Potato Edict of 1756", AP report (ksat.com, July 2025).
+- Guarded royal field = legend. AP (historian Jurgen Luh, Prussian palaces foundation): "The guarded garden story... is nonsense";
+  deutschlandmuseum / h2g2 also call it a legend. Script: "Legend says... Historians call that a myth."
+- France 1748 ban (Parlement of Paris, often said to be over leprosy fears; repealed 1772): repeated by Connexion France, Farmers'
+  Almanac, Tasting Table, Slurrp; Wikipedia notes there is no primary source for it. Script hedges: "reportedly".
+- Parmentier ate potatoes as a prisoner of war in Prussia (Seven Years' War): Wikipedia, Farmers' Almanac, Atlas Obscura.
+- Guards by day, withdrawn at night, locals "stole" the crop (Sablons / Neuilly, near Paris): HMDB marker, Farmers' Almanac, Atlas
+  Obscura; Wikipedia says the anecdote was attributed to him posthumously and is probably apocryphal. Script hedges: "reportedly",
+  "the story goes".
+- Potato dinners with guests such as Benjamin Franklin (and Lavoisier): Wikipedia, Farmers' Almanac, potatomuseum.com, Secrets of Paris.
+No invented quotes. Frederick, Parmentier, Franklin, guards and peasants are our own cartoon stylizations.

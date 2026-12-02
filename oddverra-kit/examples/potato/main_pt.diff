@@ -1,0 +1,52 @@
+--- /root/shorts/velcro/web/main.js	2026-11-18 16:01:33.421676897 +0000
++++ /root/shorts/potato/web/main.js	2026-12-02 17:44:46.486081971 +0000
+@@ -18,8 +18,8 @@
+ import { buildNG } from './ng_sets.js'; // [NG-sets]
+ import { BB_ODD, bbOpts, drawBongo, bbTestActs } from './bb_cast.js'; // [BB-cast]
+ import { buildBB } from './bb_sets.js'; // [BB-sets]
+-import { VC_ODD, vcOpts, drawVCDog, drawBurry, vcTestActs } from './vc_cast.js'; // [VC-cast]
+-import { buildVC } from './vc_sets.js'; // [VC-sets]
++import { PT_ODD as VC_ODD, ptOpts as vcOpts, drawSpud as drawVCDog, drawSpud as drawBurry, ptTestActs as vcTestActs } from './pt_cast.js'; // [PT-cast] (keeps the [VC-cast] hook names)
++import { buildPT as buildVC } from './pt_sets.js'; // [PT-sets] (keeps the [VC-sets] hook names)
+ import { buildLB } from './lb_sets.js'; // [LB-sets]
+ import { buildRooms } from './rooms.js'; // [KITTY-rooms]
+ import { buildDC } from './dc.js'; // [KITTY-dc]
+@@ -40,7 +40,7 @@
+ import { buildHW } from './hw_sets.js'; // [HW-sets]
+ import { buildLN } from './ln_sets.js'; // [LN-sets]
+ import { buildReef } from './reef.js'; // [CASTRO-reef]
+-import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_velcro.js'; // [VC-story] (was story_bigben.js)
++import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_potato.js'; // [PT-story] (was story_velcro.js)
+ import { ENV } from './voice_env.js';
+ import { makeChar } from './char3d.js';
+ import * as PT from './paint.js';
+@@ -574,6 +574,11 @@
+ Object.assign(EX, { angry: 'angry', smug: 'smug', mean: 'mean', excited: 'excited', happy: 'happy', bored: 'bored' }); // [CASTRO-story] keep these faces as written (were falling back to the smile family)
+ const outfit = (n) => OUT[n] || (n.startsWith('RUN') ? T.RUNNER(+n.slice(3)) : n.startsWith('TRN') ? T.TRAINER(+n.slice(3)) : T.PASS(+n.slice(4)));
+ const FX = {
++  hcard: [960, 470, (p, a) => { const g = p.g, L = a.lines || []; /* [PT-story] frame-0 hook card: big bold sans, readable muted (white + yellow keyword line, dark plate) */
++    const r = new Path2D(); r.roundRect(18, 18, 924, 434, 46); g.fillStyle = 'rgba(16,10,34,0.86)'; g.fill(r); g.lineWidth = 12; g.strokeStyle = '#ffd23a'; g.stroke(r);
++    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const n = L.length, y0 = 235 - (n - 1) * 66;
++    L.forEach((t, i) => { const hi = i === n - 1; let fs = hi ? 128 : 92; g.font = '900 ' + fs + 'px "DejaVu Sans", Arial, sans-serif'; while (g.measureText(t).width > 860 && fs > 40) { fs -= 3; g.font = '900 ' + fs + 'px "DejaVu Sans", Arial, sans-serif'; }
++      const y = y0 + i * 132 + (hi ? 8 : 0); g.lineWidth = hi ? 18 : 14; g.strokeStyle = '#0a0614'; g.strokeText(t, 480, y); g.fillStyle = hi ? '#ffd23a' : '#ffffff'; g.fillText(t, 480, y); }); }],
+   speed: [400, 600, (p, a) => { const g = p.g; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const x = 30 + i * 42, y0 = 40 + ((i * 97 + a.k * 61) % 260), l = 140 + (i * 53 % 160); g.lineWidth = 5 + (i % 3) * 3; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + l); g.stroke(); } }],
+   thermo: [200, 600, (p, a) => { const g = p.g; p.poly([[60, 30], [140, 30], [140, 470], [60, 470]], '#f4f1e6', 8); p.ell(100, 520, 56, 56, '#d23a3a', 8); const lv = 460 - 400 * (a.lvl || 0); p.poly([[85, lv], [115, lv], [115, 500], [85, 500]], '#d23a3a', 0);
+     for (let i = 0; i < 9; i++) p.stroke([[60, 70 + i * 45], [80, 70 + i * 45]], 4); g.fillStyle = '#241726'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.fillText(String(Math.round(40 + 50 * (a.lvl || 0))) + '°', 100, 600 - 24); }],
+@@ -693,7 +698,7 @@
+     const k = (a.k || 2) * Math.min(RS, 2);
+     const qq = (v) => v == null ? v : Math.round(v * 3) / 3;
+     const key = isCrowd ? JSON.stringify([a.o, a.opts.seed, a.opts.expr, qq(a.opts.cheer), qq(a.opts.wave), a.opts.mode]) : JSON.stringify([a.o, a.opts]);
+-    if (USE3D && a.o !== 'HORSE' && a.o !== 'BOARD' && a.o !== 'CAT' && a.o !== 'BEAR' && a.o !== 'TOMMY' /* [KCH-cast] */ && a.o !== 'DOUGHY' /* [PD-cast] */ && a.o !== 'LILH' && a.o !== 'MULE' && a.o !== 'BIGLET' /* [HW-cast] */ && a.o !== 'TOPPER' /* [LN-cast] */ && a.o !== 'HELMI' /* [VK-cast] */ && a.o !== 'CLUTCHY' /* [LB-cast] */ && a.o !== 'FUDA' /* [NT-cast] */ && a.o !== 'BONGO' /* [BB-cast] */ && a.o !== 'VCDOG' && a.o !== 'BURRY' /* [VC-cast] */) { // [TEDDY-cast] BEAR
++    if (USE3D && a.o !== 'HORSE' && a.o !== 'BOARD' && a.o !== 'CAT' && a.o !== 'BEAR' && a.o !== 'TOMMY' /* [KCH-cast] */ && a.o !== 'DOUGHY' /* [PD-cast] */ && a.o !== 'LILH' && a.o !== 'MULE' && a.o !== 'BIGLET' /* [HW-cast] */ && a.o !== 'TOPPER' /* [LN-cast] */ && a.o !== 'HELMI' /* [VK-cast] */ && a.o !== 'CLUTCHY' /* [LB-cast] */ && a.o !== 'FUDA' /* [NT-cast] */ && a.o !== 'BONGO' /* [BB-cast] */ && a.o !== 'VCDOG' && a.o !== 'SPUDDY' /* [PT-cast] */) { // [TEDDY-cast] BEAR
+       const op = a.opts, id = a.o + ':' + (op.seed || 0) + ':' + ci;
+       let ch = chars3d.get(id); if (!ch) { ch = makeChar({ seed: op.seed || 0, ...oddOf(a.o) }, grad); scene.add(ch); chars3d.set(id, ch); }
+       ch.userData.used = f; ch.visible = true; m.visible = false;
+@@ -703,7 +708,7 @@
+       ch.update({ t: f + (op.seed || 0) * 7, expr: act.expr, look: act.look, blink: bl, talk: talking ? (ENV[Math.min(ENV.length - 1, f + 1)] || 0) : null, wave: op.wave, cheer: op.cheer ?? (act.expr === 'excited' && (!op.mode || op.mode === 'stand') && op.wave === undefined && !a.drive ? 1 : undefined), mode: op.mode === 'march' ? 'run' : op.mode, phase: op.phase || 0, drive: a.drive, tilt: (op.headTilt || 0) + (hsh(act.beat, 9) - 0.5) * 8 });
+       continue;
+     }
+-    if (a.o === 'VCDOG' || a.o === 'BURRY') { m.geometry = BODY; const op = a.opts, fq = f, dog = a.o === 'VCDOG'; m.material.map = canvasFor((dog ? 'vcdog|' : 'burry|') + fq + key, 600, 1000, k, (p) => (dog ? drawVCDog : drawBurry)(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [VC-cast] */
++    if (a.o === 'VCDOG' || a.o === 'SPUDDY') { /* [PT-cast] */ m.geometry = BODY; const op = a.opts, fq = f, dog = a.o === 'VCDOG'; m.material.map = canvasFor((dog ? 'vcdog|' : 'spuddy|') + fq + key, 600, 1000, k, (p) => (dog ? drawVCDog : drawBurry)(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [VC-cast] */
+     if (a.o === 'BONGO') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('bongo|' + fq + key, 600, 1000, k, (p) => drawBongo(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [BB-cast] */
+     if (a.o === 'FUDA') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('fuda|' + fq + key, 600, 1000, k, (p) => drawFuda(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 7), ...C2.L, ...op }), used); } else /* [NT-cast] */
+     if (a.o === 'CLUTCHY') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('clutchy|' + fq + key, 600, 1000, k, (p) => drawClutchy(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 5), ...C2.L, ...op }), used); } else // [LB-cast]
