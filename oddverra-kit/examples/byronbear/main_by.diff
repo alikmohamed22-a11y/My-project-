@@ -1,0 +1,10 @@
+21,22c21,22
+< import { CC_ODD as VC_ODD, ccOpts as vcOpts, drawNibs as drawVCDog, drawNibs as drawBurry, ccTestActs as vcTestActs } from './cc_cast.js'; // [CC-cast] (keeps the [VC-cast] hook names)
+< import { buildCC as buildVC } from './cc_sets.js'; // [CC-sets] (keeps the [VC-sets] hook names)
+---
+> import { BY_ODD as VC_ODD, byOpts as vcOpts, drawBoatswain as drawVCDog, drawBruin as drawBurry, byTestActs as vcTestActs } from './by_cast.js'; // [BY-cast] (keeps the [VC-cast] hook names: VCDOG = Boatswain, NIBS = the bear)
+> import { buildBY as buildVC } from './by_sets.js'; // [BY-sets] (keeps the [VC-sets] hook names)
+43c43
+< import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_carrots.js'; // [CC-story] (was story_potato.js)
+---
+> import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_byron.js'; // [BY-story] (was story_carrots.js)

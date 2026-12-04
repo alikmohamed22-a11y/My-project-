@@ -1,0 +1,1 @@
+nineteen nineteen=>1919;twenty-five=>25;thirty-five=>35;twenty-one=>21

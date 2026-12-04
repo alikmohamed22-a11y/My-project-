@@ -1,0 +1,15 @@
+[SB] The U.S. government once banned sliced bread (1943) - Oddverra Short, 35-40 s loop format. Voice: Jesse 4N8zjn9tVNuDEBFWVHAq, eleven_v4, 1 take (script_tts.txt).
+
+SCRIPT (100 words): see script_tts.txt. Frame-0 card: THE U.S. BANNED / SLICED BREAD (+ BANNED! stamp over a sliced loaf fanning out of our own KWIK-SLICE machine).
+Loop: "...the best thing since sliced bread, remember:" -> "The U.S. government once banned sliced bread."
+
+FACTS (2+ sources each):
+- Ban took effect Jan 18, 1943; lifted Mar 8, 1943 (Wikipedia 'Sliced bread'; Smithsonian; Mental Floss; Today I Found Out).
+- Ordered by Claude R. Wickard, Secretary of Agriculture / Food Administrator (Wikipedia; Mental Floss; Today I Found Out; Smithsonian has him defending it).
+- Official reason: save wax paper; sliced loaves needed heavier wrapping (Wikipedia quoting NYT; Smithsonian; Mental Floss; TIFO).
+- Also meant to keep bread prices down after a flour price rise (Wikipedia; Smithsonian; Mental Floss) - said with "reportedly".
+- Steel / wheat motives only in TIFO (which doubts them) -> left out.
+- Housewives' complaints: letters to the New York Times (Wikipedia; Mental Floss); Chicago housewives rushed to buy bread knives (Mental Floss; Smithsonian: some "stalked out of stores").
+- NYC Mayor La Guardia objected (Smithsonian; Wikipedia) - script: "Even New York's mayor complained."
+- On lifting it Wickard said "the savings are not as much as we expected" (Wikipedia; TIFO; Smithsonian paraphrase) - script paraphrases: "Wickard said it saved less than expected."
+No invented quotes. All characters are our own stylised designs (no portraits, no logos).

@@ -1,0 +1,15 @@
+MAILBABY: "This little girl got mailed. With stamps." (Oddverra short, 35-40 s loop format, Jesse / eleven_v4, 1 take)
+Script = script_tts.txt (101 words). Loop: "...But not before..." -> "This little girl got mailed."
+
+FACT CHECK (2+ sources each)
+- Parcel Post began Jan 1, 1913: Smithsonian Magazine "A Brief History of Children Sent Through the Mail" (2016); HISTORY.com (Becky Little), "post offices began accepting parcels over four pounds on January 1, 1913".
+- No rule against mailing a child: Smithsonian National Postal Museum, "Precious Packages - America's Parcel Post Service" ("no provisions in the parcel post regulations specifically concerning sending a person through the mails"); HISTORY.com ("Technically, there was no postal regulation against it").
+- May Pierstorff, Feb 19 1914, Grangeville -> grandparents in Lewiston, Idaho, ~73 miles by mail train: Smithsonian Magazine citing NPM historian Nancy Pope; HISTORY.com (73 miles); Idaho County GenWeb (Grangeville to Lewiston).
+  Age differs between sources (4 vs "nearly six"), so the script never states it. Direction (Grangeville -> Lewiston) per NPM page + GenWeb.
+- 53 cents in parcel post stamps on her coat: NPM "Precious Packages" page; HISTORY.com; Idaho County GenWeb.
+- Cheaper than a train ticket: HISTORY.com (stamps cheaper than a passenger ticket), Smithsonian Mag (USPS historian Jenny Lynch: "Postage was cheaper than a train ticket"), KGW/NewsWest9 (train fare ~3x). Hedged "reportedly" (motive).
+- Rode with a relative who was a (railway) mail clerk, not in a box/sack: Smithsonian Mag (her mother's cousin, a railway mail clerk; not put in a sack); HISTORY.com (a postal worker relative); GenWeb (clerk Leonard Mochel).
+- About seven children mailed (1913-1915): HISTORY.com citing NPM curator Nancy Pope; KGW ("seven children were mailed, according to the National Postal Museum"). Script: "about seven".
+- Ban: HISTORY.com (Postmaster General Burleson, after her case, banned postal workers accepting humans as mail); KGW/NewsWest9 (same). Smithsonian Mag notes earlier June 1913 newspaper reports too. Script just: "Then the Post Office banned mailing people."
+NOTE: the National Postal Museum site (postalmuseum.si.edu) returned "temporarily unavailable" during research; its page text was read via search-engine excerpts + the Smithsonian Magazine article that cites it.
+VISUAL RULES: May is always shown safe and happy, riding on a seat/bench with the clerk, never in a box or a sack.

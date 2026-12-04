@@ -1,0 +1,24 @@
+The Mechanical Turk (35-40 s loop format). Script (Jesse, eleven_v4, take1), 106 words:
+The world's first chess robot was a man in a box.
+In seventeen seventy, Wolfgang von Kempelen built the Turk to dazzle Empress Maria Theresa.
+Before each game, he opened its doors: nothing but gears.
+Then it played, and usually won.
+For about eighty-four years it toured Europe and America, reportedly playing Napoleon and Benjamin Franklin.
+The secret? A chess master hidden inside, sliding behind the gears, playing by candlelight.
+Later, Johann Maelzel kept the show going, and Edgar Allan Poe wrote an essay guessing the trick.
+In eighteen fifty-four, a fire in Philadelphia destroyed it.
+So next time a computer beats you at chess, remember:
+
+Sources (each claim 2+): Wikipedia "Mechanical Turk"; History.com "How a Phony 18th-Century Chess Robot Fooled the World" (E. Andrews);
+search summaries of Britannica, JSTOR Daily, HNF Paderborn, Ripley's.
+- 1770 debut for Empress Maria Theresa at Schonbrunn (Wikipedia, History.com; some sources say 1769 for the promise).
+- toured/exhibited ~84 years until destroyed 1854 (Wikipedia; History.com "85-year-old chess player") -> "about eighty-four years".
+- Europe (Vienna, Paris, London, Leipzig, Amsterdam...) and America (New York, Boston, Philadelphia, Richmond, Havana) (Wikipedia, History.com).
+- Napoleon 1809 Vienna (accounts conflict, partly apocryphal) and Benjamin Franklin, Paris 1783 -> hedged "reportedly" (Wikipedia, History.com).
+- a hidden chess master inside, sliding seat, magnets, candle for light (Wikipedia, History.com).
+- presenter opened the doors to show clockwork before games (Wikipedia, History.com).
+- won most games (Wikipedia, History.com).
+- Johann Nepomuk Maelzel bought it 1804/05 after Kempelen's death and kept touring (Wikipedia, History.com).
+- Poe, "Maelzel's Chess-Player", Southern Literary Messenger, April 1836, argued a human operated it (Wikipedia, History.com).
+- destroyed by fire 5 July 1854 in Philadelphia (Chinese Museum / its collection; Wikipedia, History.com).
+No invented quotes. People are generic stylised Oddverra characters (no portraits). No real game or film visuals (the laptop chess screen is our own drawing).
