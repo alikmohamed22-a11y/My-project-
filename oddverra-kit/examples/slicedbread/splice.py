@@ -1,0 +1,38 @@
+# [SB] takeN_t.wav (silenceremove 0.18 s -42 dB + atempo, see voice_prep.sh) + beat pauses -> voice.wav (stereo) and ../work/words.json (fixed words, shifted times)
+import json, numpy as np
+from dsp import read_wav, write_wav
+SR = 48000
+import sys
+TK = sys.argv[1] if len(sys.argv) > 1 else '1'
+x, _ = read_wav(f'take{TK}_t.wav'); m = x.mean(0) if x.ndim > 1 else x
+W = json.load(open(f'../work/words_take{TK}.json'))
+# glue whisper's split hyphen tokens ("great" "-grandson") and tidy
+G = []
+for w in W:
+    if w['w'].startswith('-') and G: G[-1]['w'] += w['w']; G[-1]['e'] = w['e']; continue
+    G.append(dict(w))
+FIX = {'remember.': 'remember...', 'Wicker': 'Wickard', 'Wickerd': 'Wickard', 'Wicker,': 'Wickard,'}
+W = [{'w': FIX.get(w['w'], w['w']), 's': w['s'], 'e': max(w['e'], w['s'] + 0.1)} for w in G]
+LEAD = 0.12
+def after(word, k=0):
+    hits = [w for w in W if w['w'].rstrip('.,!?').lower() == word]; return (hits[k]['e'] + W[W.index(hits[k]) + 1]['s']) / 2
+INS = []  # [SB] short beat pauses after these words (skipped if whisper heard the word differently)
+for wd, k, d in [('bread', 0, 0.15), ('reason', 0, 0.12), ('paper', 0, 0.15), ('too', 0, 0.15), ('amused', 0, 0.15), ('hand', 0, 0.15), ('complained', 0, 0.15), ('lifted', 0, 0.12)]:
+    try: INS.append((after(wd, k), d))
+    except Exception as e: print('no pause after', wd, e)
+cut = []
+for t, d in INS:
+    i0, i1 = int((t - 0.12) * SR), int((t + 0.12) * SR); w = int(0.01 * SR)
+    e = [np.abs(m[i:i + w]).mean() for i in range(i0, i1, w // 2)]; k = i0 + int(np.argmin(e)) * (w // 2) + w // 2
+    cut.append((k, d))
+cut.sort()
+pieces, last = [np.zeros(int(LEAD * SR))], 0
+for k, d in cut: pieces += [m[last:k], np.zeros(int(d * SR))]; last = k
+pieces += [m[last:], np.zeros(int(0.45 * SR))]  # [VC-35s] short tail: the loop cuts straight back to frame 0
+y = np.concatenate(pieces)
+def shift(t): return t + LEAD + sum(d for k, d in cut if k / SR <= t)
+for w in W: w['s'] = round(shift(w['s']), 3); w['e'] = round(shift(w['e'] - 0.001), 3)
+write_wav('voice.wav', np.stack([y, y]))
+json.dump(W, open('../work/words.json', 'w'), indent=0)
+print('voice', len(y) / SR, 's; frames', int(np.ceil(len(y) / SR * 30)))
+open('../work/words_frames.txt', 'w').write('\n'.join(f"{int(w['s']*30)} {w['w']}" for w in W))
