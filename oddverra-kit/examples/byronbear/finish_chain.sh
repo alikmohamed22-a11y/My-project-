@@ -1,5 +1,5 @@
 #!/bin/bash
-# [BY] [BY-35s 35.9 s loop] wait for slicedbread DONE/FAILED (keeps waiting while /root/shorts/slicedbread/chain_status.txt is missing), and for the voice (audio/voice.wav +
+# [BY] [BY-35s 35.9 s loop] wait for urinetax DONE/FAILED (keeps waiting while /root/shorts/urinetax/chain_status.txt is missing), and for the voice (audio/voice.wav +
 # work/words.json + work/VOICE_OK; the timeline frames come from web/by_beats.js, rebuilt here from words.json), render all frames at RS=2
 # (2160x3840, JPGQ 0.92, resume + PIL verify, up to 60 passes of timeout 1200), stems + level-locked mix if stale, -14 LUFS two-pass audio,
 # 1440x2560 deliverables straight from the frames (libx264 slower, two-pass size-aware VBR), full-video QA (qa.txt, qa_sheet.jpg,
@@ -9,9 +9,9 @@ mkdir -p out
 SP=/tmp/claude-0/-home-user-My-project-/5013cad0-c1cd-5679-af03-9cd8e9e7d838/scratchpad
 NAME=ByronBear; TITLE="Lord Byron's College Banned Dogs, So He Got a Bear"
 st() { cat "$1" 2>/dev/null | head -c 7; }
-echo "WAITING for slicedbread $(date)" > chain_status.txt  # RESUME: frames already in frames/ are kept (render.mjs RESUME=1)
+echo "WAITING for urinetax $(date)" > chain_status.txt  # RESUME: frames already in frames/ are kept (render.mjs RESUME=1)
 while true; do
-  b=$(st /root/shorts/slicedbread/chain_status.txt)
+  b=$(st /root/shorts/urinetax/chain_status.txt)
   case "$b" in DONE*|FAILED*) break;; esac
   timeout 60 tail -f /dev/null
 done
