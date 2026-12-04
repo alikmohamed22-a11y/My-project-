@@ -1,0 +1,13 @@
+--- /root/shorts/carrots/web/oddverra_next.js	2026-11-18 15:50:58.000000000 +0000
++++ /root/shorts/urinetax/web/oddverra_next.js	2026-12-04 14:49:20.085434603 +0000
+@@ -1197,6 +1197,10 @@
+     g.restore(); line(g, [[hx - R * 1.0, bY - 2 * fz], [hx, bY + 7 * fz], [hx + R * 1.0, bY - 2 * fz]], 2.4);
+     cel(g, ellP(fx * 0.85 + hx * 0.15, bY - 112 * fz, 9 * fz, 7 * fz), mixc(hk, '#ffffff', 0.1), 2.4, 2, 2, 0);
+     if (o.horns && !BACKH) { horn(-1); horn(1); } }
++  if (o.hat === 'laurel') { /* [UT-cast] laurel wreath: two leafy sprays round the crown, tied at the back */ const hk = o.hatCol || '#5a9a2a', bY = hy - HH * 0.42, X = hx + 4 * fz * SG;
++    for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const a = Math.PI * (1.5 + s * (0.12 + i * 0.075)), rx = HW * 1.04, ry = 52 * fz, lx = X + Math.cos(a) * rx, ly = bY + Math.sin(a) * ry * 0.55 - i * 2 * fz;
++      cel(g, ellP(lx, ly - 8 * fz, 20 * fz, 8 * fz, a + Math.PI / 2 + s * 0.6), i % 2 ? hk : mixc(hk, '#ffffff', 0.18), 2.2, 2, 2, 0); }
++    cel(g, ellP(X, bY - 30 * fz, 9 * fz, 7 * fz), mixc(hk, '#ffd040', 0.5), 2, 1, 1, 0); }
+   if (o.hat === 'beret') { /* [VK-cast] soft velvet beret, tilted */ const hk = o.hatCol || '#1e1a26', bY = hy - HH * 0.66, X = hx + 8 * fz * SG;
+     cel(g, ellP(X + 14 * fz * SG, bY - 26 * fz, HW * 1.2, 40 * fz, -0.1 * SG), hk, 3.4, 10, 4, 3);
+     cel(g, polyPath([[hx - HW * 0.86, bY + 2 * fz], [hx - HW * 0.84, bY - 14 * fz], [hx + HW * 0.84, bY - 14 * fz], [hx + HW * 0.86, bY + 2 * fz]]), mixc(hk, '#3a2a4a', 0.4), 2.6, 4, 2, 2);
