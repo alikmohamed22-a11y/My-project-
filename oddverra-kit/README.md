@@ -73,3 +73,13 @@ On a machine with a graphics card (for example a Mac), remove the SwiftShader fl
 ## Rules that keep it original
 - Our own stories and scripts only. Never remake another channel's topics, scripts, characters or scenes.
 - The cast is always Oddverra: bean eyes with the ringed-planet shine, indigo ink, blush, purple-leaning cel shading and rim light. Reference videos are studied only for finish quality (light, contrast, outlines, texture, camera), never for character design.
+
+## Rebuilding a project in a fresh container (learned Dec 6 2026)
+The cloud container can be replaced, which wipes `/root/shorts`. A queued project can be rebuilt from `examples/<name>/` like this:
+1. `mkdir -p /root/shorts/<name>/{web,audio,work,out}`; copy `engine/.` into `web/`, then the project's `*_cast.js`, `*_sets.js`, `story_*.js` and `*_beats.js` into `web/`.
+2. Copy `render.mjs`, `finish_chain.sh`, `fstill.sh`, `vstill.sh`, `captions.py` and `tools/sheet.py` into the project root. Copy `audio/*.py` (kit, including `audio.py`) and the project's `audio_*.py`, `asr.py`, `splice.py` and `voice_prep.sh` into `audio/`. Copy `beats.py`, `script*.txt` and `caption_*.txt` into `work/`.
+3. Patch `web/main.js` for the project the way `examples/byronbear/main_by_on_engine.diff` does: alias the project's cast and sets into the `[VC-cast]`/`[VC-sets]` hooks, point the story import at `story_<name>.js`, add the `hcard` FX and rename the second VC character slot (`NIBS` in carrots/byron).
+4. `npm i three@0.160.0`, then symlink the preinstalled Playwright (`/opt/node-tools/node_modules/playwright` and `playwright-core`) into `node_modules`; a fresh npm Playwright looks for a browser that is not installed. `pip install faster-whisper pillow numpy scipy`. The caption font Luckiest Guy goes in `/root/shorts/fonts` (Google Fonts, Apache licence).
+5. Re-download the voice take free of charge with the ElevenLabs connector (`creative_list_flows` → `creative_get_flow_node` → `creative_get_generations`), save it as `audio/take1.mp3` and run `audio/voice_prep.sh 1`. Check that `work/words.json` matches `examples/<name>/words.json`.
+6. Generate `web/voice_env.js` (per-frame RMS of `audio/voice.wav` at 30 fps, `export const ENV = [...]`). `engine/char3d.js` is a stub, because the `?3d` path is not used.
+7. Fix the scratchpad path (`SP=`) in `finish_chain.sh`, `fstill.sh` and `vstill.sh`, check stills with `fstill.sh`, then launch `finish_chain.sh`. Run only one render chain at a time: two in parallel crash the GPU context.

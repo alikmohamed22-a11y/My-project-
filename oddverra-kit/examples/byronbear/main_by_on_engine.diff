@@ -1,0 +1,48 @@
+--- /root/shorts/byronbear/web/main.js.engine	2026-12-06 15:40:55.677410925 +0000
++++ /root/shorts/byronbear/web/main.js	2026-12-06 15:40:55.698160159 +0000
+@@ -65,12 +65,12 @@
+ import { buildBB } from './bb_sets.js'; // [BB-sets] (story: examples/bigben/story_bigben.js)
+ import { AL_ODD, alOpts, drawRoosty, alTestActs } from './al_cast.js'; // [AL-cast]
+ import { buildAL } from './al_sets.js'; // [AL-sets] (story: examples/alarm/story_alarm.js)
+-import { VC_ODD, vcOpts, drawVCDog, drawBurry, vcTestActs } from './vc_cast.js'; // [VC-cast]
+-import { buildVC } from './vc_sets.js'; // [VC-sets] (story: examples/velcro/story_velcro.js)
++import { BY_ODD as VC_ODD, byOpts as vcOpts, drawBoatswain as drawVCDog, drawBruin as drawBurry, byTestActs as vcTestActs } from './by_cast.js'; // [BY-cast] (keeps the [VC-cast] hook names: VCDOG = Boatswain, NIBS = the bear)
++import { buildBY as buildVC } from './by_sets.js'; // [BY-sets] (keeps the [VC-sets] hook names) (story: examples/velcro/story_velcro.js)
+ import { buildLB } from './lb_sets.js'; // [LB-sets] (story: examples/lambo/story_lambo.js)
+ import { CL_ODD, clOpts, drawPip, clTestActs } from './cleo_cast.js'; // [CLEO-cast]
+ import { buildReef } from './reef.js'; // [CASTRO-reef]
+-import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_joughin.js'; // [JG-story] (was story_playdoh.js)
++import { shotAt, camAt, lightFor, worldAt, actorsAt, fxAt, gradeAt, TALKER, roomAt, setAt } from './story_byron.js'; // [BY-story] (rebuilt on kit engine)
+ import { ENV } from './voice_env.js';
+ import { makeChar } from './char3d.js';
+ import * as PT from './paint.js';
+@@ -607,6 +607,11 @@
+ Object.assign(EX, { angry: 'angry', smug: 'smug', mean: 'mean', excited: 'excited', happy: 'happy', bored: 'bored' }); // [CASTRO-story] keep these faces as written (were falling back to the smile family)
+ const outfit = (n) => OUT[n] || (n.startsWith('RUN') ? T.RUNNER(+n.slice(3)) : n.startsWith('TRN') ? T.TRAINER(+n.slice(3)) : T.PASS(+n.slice(4)));
+ const FX = {
++  hcard: [960, 470, (p, a) => { const g = p.g, L = a.lines || []; /* [PT-story] frame-0 hook card: big bold sans, readable muted (white + yellow keyword line, dark plate) */
++    const r = new Path2D(); r.roundRect(18, 18, 924, 434, 46); g.fillStyle = 'rgba(16,10,34,0.86)'; g.fill(r); g.lineWidth = 12; g.strokeStyle = '#ffd23a'; g.stroke(r);
++    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const n = L.length, y0 = 235 - (n - 1) * 66;
++    L.forEach((t, i) => { const hi = i === n - 1; let fs = hi ? 128 : 92; g.font = '900 ' + fs + 'px "DejaVu Sans", Arial, sans-serif'; while (g.measureText(t).width > 860 && fs > 40) { fs -= 3; g.font = '900 ' + fs + 'px "DejaVu Sans", Arial, sans-serif'; }
++      const y = y0 + i * 132 + (hi ? 8 : 0); g.lineWidth = hi ? 18 : 14; g.strokeStyle = '#0a0614'; g.strokeText(t, 480, y); g.fillStyle = hi ? '#ffd23a' : '#ffffff'; g.fillText(t, 480, y); }); }],
+   speed: [400, 600, (p, a) => { const g = p.g; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const x = 30 + i * 42, y0 = 40 + ((i * 97 + a.k * 61) % 260), l = 140 + (i * 53 % 160); g.lineWidth = 5 + (i % 3) * 3; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + l); g.stroke(); } }],
+   thermo: [200, 600, (p, a) => { const g = p.g; p.poly([[60, 30], [140, 30], [140, 470], [60, 470]], '#f4f1e6', 8); p.ell(100, 520, 56, 56, '#d23a3a', 8); const lv = 460 - 400 * (a.lvl || 0); p.poly([[85, lv], [115, lv], [115, 500], [85, 500]], '#d23a3a', 0);
+     for (let i = 0; i < 9; i++) p.stroke([[60, 70 + i * 45], [80, 70 + i * 45]], 4); g.fillStyle = '#241726'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.fillText(String(Math.round(40 + 50 * (a.lvl || 0))) + '°', 100, 600 - 24); }],
+@@ -726,7 +731,7 @@
+     const k = (a.k || 2) * Math.min(RS, 2);
+     const qq = (v) => v == null ? v : Math.round(v * 3) / 3;
+     const key = isCrowd ? JSON.stringify([a.o, a.opts.seed, a.opts.expr, qq(a.opts.cheer), qq(a.opts.wave), a.opts.mode]) : JSON.stringify([a.o, a.opts]);
+-    if (USE3D && a.o !== 'HORSE' && a.o !== 'BOARD' && a.o !== 'CAT' && a.o !== 'BEAR' && a.o !== 'TOMMY' /* [KCH-cast] */ && a.o !== 'DOUGHY' /* [PD-cast] */ && a.o !== 'LILH' && a.o !== 'MULE' && a.o !== 'BIGLET' /* [HW-cast] */ && a.o !== 'TOPPER' /* [LN-cast] */ && a.o !== 'CLUTCHY' /* [LB-cast] */ && a.o !== 'FUDA' /* [NT-cast] */ && a.o !== 'SANDY' && a.o !== 'MAMMO' /* [OX-cast] */ && a.o !== 'TOURI' /* [EF-cast] */ && a.o !== 'TICKY' /* [ZZ-cast] */ && a.o !== 'CHIPPY' /* [PR-cast] */ && a.o !== 'LANTY' && a.o !== 'RVRIDE' /* [RV-cast] */ && a.o !== 'PAGEY' /* [GC-cast] */ && a.o !== 'DRIPPY' /* [SK-cast] */ && a.o !== 'PEBB' /* [RS-cast] */ && a.o !== 'BONGO' /* [BB-cast] */ && a.o !== 'ROOSTY' /* [AL-cast] */ && a.o !== 'VCDOG' && a.o !== 'BURRY' /* [VC-cast] */ && a.o !== 'POPPY' /* [BW-cast] */ && a.o !== 'PIP' /* [CLEO-cast] */) { // [TEDDY-cast] BEAR
++    if (USE3D && a.o !== 'HORSE' && a.o !== 'BOARD' && a.o !== 'CAT' && a.o !== 'BEAR' && a.o !== 'TOMMY' /* [KCH-cast] */ && a.o !== 'DOUGHY' /* [PD-cast] */ && a.o !== 'LILH' && a.o !== 'MULE' && a.o !== 'BIGLET' /* [HW-cast] */ && a.o !== 'TOPPER' /* [LN-cast] */ && a.o !== 'CLUTCHY' /* [LB-cast] */ && a.o !== 'FUDA' /* [NT-cast] */ && a.o !== 'SANDY' && a.o !== 'MAMMO' /* [OX-cast] */ && a.o !== 'TOURI' /* [EF-cast] */ && a.o !== 'TICKY' /* [ZZ-cast] */ && a.o !== 'CHIPPY' /* [PR-cast] */ && a.o !== 'LANTY' && a.o !== 'RVRIDE' /* [RV-cast] */ && a.o !== 'PAGEY' /* [GC-cast] */ && a.o !== 'DRIPPY' /* [SK-cast] */ && a.o !== 'PEBB' /* [RS-cast] */ && a.o !== 'BONGO' /* [BB-cast] */ && a.o !== 'ROOSTY' /* [AL-cast] */ && a.o !== 'VCDOG' && a.o !== 'NIBS' /* [VC-cast] */ && a.o !== 'POPPY' /* [BW-cast] */ && a.o !== 'PIP' /* [CLEO-cast] */) { // [TEDDY-cast] BEAR
+       const op = a.opts, id = a.o + ':' + (op.seed || 0) + ':' + ci;
+       let ch = chars3d.get(id); if (!ch) { ch = makeChar({ seed: op.seed || 0, ...oddOf(a.o) }, grad); scene.add(ch); chars3d.set(id, ch); }
+       ch.userData.used = f; ch.visible = true; m.visible = false;
+@@ -738,7 +743,7 @@
+     }
+     if (a.o === 'PIP') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('pip|' + fq + key, 600, 1000, k, (p) => drawPip(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 5), ...C2.L, ...op }), used); } else // [CLEO-cast]
+     if (a.o === 'POPPY') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('poppy|' + fq + key, 600, 1000, k, (p) => drawPoppy(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 5), ...C2.L, ...op }), used); } else // [BW-cast]
+-    if (a.o === 'VCDOG' || a.o === 'BURRY') { m.geometry = BODY; const op = a.opts, fq = f, dog = a.o === 'VCDOG'; m.material.map = canvasFor((dog ? 'vcdog|' : 'burry|') + fq + key, 600, 1000, k, (p) => (dog ? drawVCDog : drawBurry)(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [VC-cast] */
++    if (a.o === 'VCDOG' || a.o === 'NIBS') { /* [CC-cast] */ m.geometry = BODY; const op = a.opts, fq = f, dog = a.o === 'VCDOG'; m.material.map = canvasFor((dog ? 'vcdog|' : 'nibs|') + fq + key, 600, 1000, k, (p) => (dog ? drawVCDog : drawBurry)(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [VC-cast] */
+     if (a.o === 'ROOSTY') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('roosty|' + fq + key, 600, 1000, k, (p) => drawRoosty(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [AL-cast] */
+     if (a.o === 'BONGO') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('bongo|' + fq + key, 600, 1000, k, (p) => drawBongo(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 3), ...C2.L, ...op }), used); } else /* [BB-cast] */
+     if (a.o === 'PEBB') { m.geometry = BODY; const op = a.opts, fq = f; m.material.map = canvasFor('pebb|' + fq + key, 600, 1000, k, (p) => drawPebb(p.g, {}, { t: fq, blink: blink4(f, (op.seed || 0) + 7), ...C2.L, ...op }), used); } else /* [RS-cast] */
